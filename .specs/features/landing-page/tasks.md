@@ -146,8 +146,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit tests: `metadata.title` and `metadata.description` equal the spec values; `<html lang="pt-BR">`
-- [ ] Gate passes; test count: +3 unit tests
+- [x] Unit tests: `metadata.title` and `metadata.description` equal the spec values; `<html lang="pt-BR">`
+- [x] Gate passes; test count: +3 unit tests
 
 **Tests**: unit
 **Gate**: quick
