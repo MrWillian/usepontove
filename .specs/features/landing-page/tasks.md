@@ -108,8 +108,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] A smoke test opens `/` and gets HTTP 200 with `npx playwright test`
-- [ ] Test count: 1 e2e test passes per project
+- [x] A smoke test opens `/` and gets HTTP 200 with `npx playwright test`
+- [x] Test count: 1 e2e test passes per project
 
 **Tests**: e2e
 **Gate**: full
