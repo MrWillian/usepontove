@@ -89,11 +89,11 @@ Remaining dimensions N/A for this scope: no input, persistence, auth, concurrenc
 | LAND-05 | P1: Visitor contacts studio | Tasks | Pending |
 | LAND-06 | P1: Visitor contacts studio | Tasks | Pending |
 | LAND-07 | P1: Visitor contacts studio | Tasks | Pending |
-| LAND-08 | P1: Visitor contacts studio | Tasks | Pending |
+| LAND-08 | P1: Visitor contacts studio | T4 | Pending |
 | LAND-09 | P1: Visitor contacts studio | Tasks | Pending |
 | LAND-10 | P1: Visitor contacts studio | Tasks | Pending |
 | LAND-11 | P1: Visitor contacts studio | Tasks | Pending |
-| LAND-12 | P1: Visitor contacts studio | Tasks | Pending |
+| LAND-12 | P1: Visitor contacts studio | T4 | Pending |
 | LAND-13 | P1: Visitor contacts studio | T1 | Pending |
 
 **Coverage:** 13 total, 0 mapped to tasks, 13 unmapped ⚠️ (tasks not written yet)

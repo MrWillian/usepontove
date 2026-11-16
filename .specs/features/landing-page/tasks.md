@@ -127,9 +127,9 @@ T11 → T12
 
 **Done when**:
 
-- [ ] e2e: `:root` exposes the six colours with their hex values
-- [ ] e2e: with Google fonts blocked, `h1` uses Georgia and `body` Helvetica Neue/Arial
-- [ ] Gate passes; test count: +2 e2e tests per project
+- [x] e2e: `:root` exposes the six colours with their hex values
+- [x] e2e: with Google fonts blocked, `h1` uses Georgia and `body` Helvetica Neue/Arial
+- [x] Gate passes; test count: +2 e2e tests per project
 
 **Tests**: e2e
 **Gate**: full
