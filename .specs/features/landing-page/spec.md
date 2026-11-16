@@ -82,21 +82,21 @@ Remaining dimensions N/A for this scope: no input, persistence, auth, concurrenc
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| LAND-01 | P1: Visitor contacts studio | Tasks | Pending |
-| LAND-02 | P1: Visitor contacts studio | Tasks | Pending |
-| LAND-03 | P1: Visitor contacts studio | T5–T11 | Pending |
-| LAND-04 | P1: Visitor contacts studio | T7, T10 | Pending |
-| LAND-05 | P1: Visitor contacts studio | T7, T10 | Pending |
-| LAND-06 | P1: Visitor contacts studio | T6, T8–T10 | Pending |
-| LAND-07 | P1: Visitor contacts studio | T6 | Pending |
-| LAND-08 | P1: Visitor contacts studio | T4 | Pending |
-| LAND-09 | P1: Visitor contacts studio | T5 | Pending |
-| LAND-10 | P1: Visitor contacts studio | T7, T8 | Pending |
-| LAND-11 | P1: Visitor contacts studio | T6–T8, T10 | Pending |
-| LAND-12 | P1: Visitor contacts studio | T4 | Pending |
-| LAND-13 | P1: Visitor contacts studio | T1 | Pending |
+| LAND-01 | P1: Visitor contacts studio | T12 | Implemented |
+| LAND-02 | P1: Visitor contacts studio | T12 | Implemented |
+| LAND-03 | P1: Visitor contacts studio | T5–T12 | Implemented |
+| LAND-04 | P1: Visitor contacts studio | T7, T10 | Implemented |
+| LAND-05 | P1: Visitor contacts studio | T7, T10 | Implemented |
+| LAND-06 | P1: Visitor contacts studio | T6, T8–T12 | Implemented |
+| LAND-07 | P1: Visitor contacts studio | T6, T12 | Implemented |
+| LAND-08 | P1: Visitor contacts studio | T4 | Implemented |
+| LAND-09 | P1: Visitor contacts studio | T5 | Implemented |
+| LAND-10 | P1: Visitor contacts studio | T7, T8, T12 | Implemented |
+| LAND-11 | P1: Visitor contacts studio | T6–T8, T10, T12 | Implemented |
+| LAND-12 | P1: Visitor contacts studio | T4 | Implemented |
+| LAND-13 | P1: Visitor contacts studio | T1, T12 | Implemented |
 
-**Coverage:** 13 total, 0 mapped to tasks, 13 unmapped ⚠️ (tasks not written yet)
+**Coverage:** 13 total, 13 mapped to tasks, 0 unmapped
 
 ---
 

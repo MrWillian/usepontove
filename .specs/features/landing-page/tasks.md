@@ -272,12 +272,12 @@ T11 → T12
 
 **Done when**:
 
-- [ ] e2e: the page's visible text equals `captures/reference.html`'s visible text at 1280px
-- [ ] e2e: nav links scroll each section to the top; logo returns to the top
-- [ ] e2e: at 390px nav links hidden and hero buttons full width; at 860px hero/about/contact single column
-- [ ] e2e: with JavaScript disabled all sections and the 5 external links render
-- [ ] Pictures `captures/landing-desktop-1280.running.png` and `captures/landing-mobile-390.running.png` saved from browser windows at 1280 and 390 wide, matching `.specs/features/landing-page/captures/landing-desktop-1280.png` and `.specs/features/landing-page/captures/landing-mobile-390.png`
-- [ ] Gate passes; test count: +6 e2e tests per project
+- [x] e2e: the page's visible text equals `captures/reference.html`'s visible text at 1280px
+- [x] e2e: nav links scroll each section to the top; logo returns to the top
+- [x] e2e: at 390px nav links hidden and hero buttons full width; at 860px hero/about/contact single column
+- [x] e2e: with JavaScript disabled all sections and the 5 external links render
+- [x] Pictures `captures/landing-desktop-1280.running.png` and `captures/landing-mobile-390.running.png` saved from browser windows at 1280 and 390 wide, matching `.specs/features/landing-page/captures/landing-desktop-1280.png` and `.specs/features/landing-page/captures/landing-mobile-390.png`
+- [x] Gate passes; test count: +6 e2e tests per project
 
 **Tests**: e2e
 **Gate**: build
@@ -338,7 +338,7 @@ Proof: run e2e | ✓ [desktop] landing.spec.ts renders fully without JavaScript
 
 **Settled mid-build:** none
 **Dispatched:** none
-**Walked:** none
+**Walked:** P1, open `/` with no sign-in. At 1280×800 Chrome: page shows header, hero, Sobre, Como funciona, Contato and footer; nav Sobre / Como funciona / Contato scroll to `#sobre` / `#como-funciona` / `#contato`; logo returns to the top; Fale no WhatsApp is `https://wa.me/5577998008300` and Ver no Instagram is `https://instagram.com/usepontove`. At 390×844: nav hidden, hero buttons full width. Pictures saved as `captures/landing-desktop-1280.running.png` and `captures/landing-mobile-390.running.png` from those window sizes, full page.
 
 ---
 
