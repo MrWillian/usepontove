@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 3,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "weak_test::when a criterion names two fallback fonts in order assert each name and their order not an alternation that passes if either is missing",
+      "text": "When a criterion names two fallback fonts in order, assert each name and their order, not an alternation that passes if either is missing",
+      "signal": "weak_test",
+      "scope": "e2e",
+      "status": "candidate",
+      "features": [
+        "landing-page"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C14 e2e/tokens.spec.ts (e2e)"
+      ],
+      "created": "2026-11-16T01:18:31Z",
+      "last_seen": "2026-11-16T01:18:31Z"
+    },
+    {
+      "id": "L-002",
+      "key": "spec_deviation::when a capture paints two states of the same component differently give each state its own criterion and check instead of one claim that contradicts the picture",
+      "text": "When a capture paints two states of the same component differently, give each state its own criterion and check instead of one claim that contradicts the picture",
+      "signal": "spec_deviation",
+      "scope": "landing",
+      "status": "candidate",
+      "features": [
+        "landing-page"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C12 LAND-10 (landing)"
+      ],
+      "created": "2026-11-16T01:18:32Z",
+      "last_seen": "2026-11-16T01:18:32Z"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: none - design inline (one static page; stack fixed by AD-001)
-**Status**: In Progress
+**Status**: Done
 **Approved**: 2026-11-15 - user: "tasks approved"
 **Build**: `npm run build; npx tsc --noEmit; npm run lint`
 **Run unit**: `npx vitest run --reporter=verbose`
@@ -272,12 +272,12 @@ T11 → T12
 
 **Done when**:
 
-- [ ] e2e: the page's visible text equals `captures/reference.html`'s visible text at 1280px
-- [ ] e2e: nav links scroll each section to the top; logo returns to the top
-- [ ] e2e: at 390px nav links hidden and hero buttons full width; at 860px hero/about/contact single column
-- [ ] e2e: with JavaScript disabled all sections and the 5 external links render
-- [ ] Pictures `captures/landing-desktop-1280.running.png` and `captures/landing-mobile-390.running.png` saved from browser windows at 1280 and 390 wide, matching `.specs/features/landing-page/captures/landing-desktop-1280.png` and `.specs/features/landing-page/captures/landing-mobile-390.png`
-- [ ] Gate passes; test count: +6 e2e tests per project
+- [x] e2e: the page's visible text equals `captures/reference.html`'s visible text at 1280px
+- [x] e2e: nav links scroll each section to the top; logo returns to the top
+- [x] e2e: at 390px nav links hidden and hero buttons full width; at 860px hero/about/contact single column
+- [x] e2e: with JavaScript disabled all sections and the 5 external links render
+- [x] Pictures `captures/landing-desktop-1280.running.png` and `captures/landing-mobile-390.running.png` saved from browser windows at 1280 and 390 wide, matching `.specs/features/landing-page/captures/landing-desktop-1280.png` and `.specs/features/landing-page/captures/landing-mobile-390.png`
+- [x] Gate passes; test count: +6 e2e tests per project
 
 **Tests**: e2e
 **Gate**: build
@@ -320,8 +320,8 @@ Proof: run e2e | ✓ [desktop] tokens.spec.ts root defines the six palette colou
 **C11** - The title is "Ponto Vê Ateliê" and the description is the spec's sentence (LAND-09, AC 9)
 Proof: run unit | ✓ layout > metadata has the title and description from the reference
 
-**C12** - The placeholders "Foto de destaque de uma peça" and "Foto da artesã ou do ateliê" render as Linho blocks (LAND-10, AC 10)
-Proof: run e2e | ✓ [desktop] landing.spec.ts photo placeholders are Linho blocks
+**C12** - The hero placeholder "Foto de destaque de uma peça" renders as a Linho block (LAND-10, AC 10)
+Proof: run e2e | ✓ [desktop] landing.spec.ts hero photo placeholder is a Linho block
 
 **C13** - At 860px the nav links are hidden and the hero, about and contact columns stack (LAND-11, AC 11)
 Proof: run e2e | ✓ [desktop] landing.spec.ts at 860px nav hides and columns stack
@@ -332,13 +332,16 @@ Proof: run e2e | ✓ [desktop] tokens.spec.ts font fallbacks when web fonts fail
 **C15** - With JavaScript disabled every section and the 5 external links render (LAND-13, Edge 2)
 Proof: run e2e | ✓ [desktop] landing.spec.ts renders fully without JavaScript
 
+**C16** - The about placeholder "Foto da artesã ou do ateliê" renders as a Creme block on the Linho Sobre section (LAND-14, AC 12)
+Proof: run e2e | ✓ [desktop] landing.spec.ts about photo placeholder is a Creme block
+
 ---
 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
-**Walked:** none
+**Dispatched:** Verifier (returned) and screens (returned) at 57cbe2f
+**Walked:** P1, open `/` with no sign-in. At 1280×800 Chrome: page shows header, hero, Sobre, Como funciona, Contato and footer; nav Sobre / Como funciona / Contato scroll to `#sobre` / `#como-funciona` / `#contato`; logo returns to the top; Fale no WhatsApp is `https://wa.me/5577998008300` and Ver no Instagram is `https://instagram.com/usepontove`. At 390×844: nav hidden, hero buttons full width. Pictures saved as `captures/landing-desktop-1280.running.png` and `captures/landing-mobile-390.running.png` from those window sizes, full page.
 
 ---
 

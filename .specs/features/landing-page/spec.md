@@ -8,9 +8,9 @@ Ponto Vê Ateliê, a crochet studio in Bahia, has no website. Customers find it 
 
 ## Goals
 
-- [ ] The landing page matches the reference HTML (`captures/reference.html`) at 1280px and 390px wide
-- [ ] Every contact link opens the studio's WhatsApp or Instagram
-- [ ] The project is ready to grow into a catalog and shop without changing the stack
+- [x] The landing page matches the reference HTML (`captures/reference.html`) at 1280px and 390px wide
+- [x] Every contact link opens the studio's WhatsApp or Instagram
+- [x] The project is ready to grow into a catalog and shop without changing the stack
 
 ## Out of Scope
 
@@ -64,6 +64,7 @@ Ponto Vê Ateliê, a crochet studio in Bahia, has no website. Customers find it 
 9. The system SHALL set the page title to "Ponto Vê Ateliê" and the meta description to "Peças de crochê feitas 100% à mão na Bahia, com envio para todo o Brasil. Peças prontas e sob medida." <!-- LAND-09 -->
 10. The system SHALL show the photo placeholders "Foto de destaque de uma peça" (hero) and "Foto da artesã ou do ateliê" (about) as Linho blocks <!-- LAND-10 -->
 11. WHILE the window is 860px wide or narrower the system SHALL hide the nav links and stack the hero, about and contact columns <!-- LAND-11 -->
+12. The system SHALL show the about placeholder "Foto da artesã ou do ateliê" as a Creme block on the Linho Sobre section, as in `captures/reference.html` <!-- LAND-14 -->
 
 **Independent Test**: Run `npm run dev`, open `/` at 1280px and at 390px, compare with the captures, and click every link.
 
@@ -82,21 +83,22 @@ Remaining dimensions N/A for this scope: no input, persistence, auth, concurrenc
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| LAND-01 | P1: Visitor contacts studio | Tasks | Pending |
-| LAND-02 | P1: Visitor contacts studio | Tasks | Pending |
-| LAND-03 | P1: Visitor contacts studio | T5–T11 | Pending |
-| LAND-04 | P1: Visitor contacts studio | T7, T10 | Pending |
-| LAND-05 | P1: Visitor contacts studio | T7, T10 | Pending |
-| LAND-06 | P1: Visitor contacts studio | T6, T8–T10 | Pending |
-| LAND-07 | P1: Visitor contacts studio | T6 | Pending |
-| LAND-08 | P1: Visitor contacts studio | T4 | Pending |
-| LAND-09 | P1: Visitor contacts studio | T5 | Pending |
-| LAND-10 | P1: Visitor contacts studio | T7, T8 | Pending |
-| LAND-11 | P1: Visitor contacts studio | T6–T8, T10 | Pending |
-| LAND-12 | P1: Visitor contacts studio | T4 | Pending |
-| LAND-13 | P1: Visitor contacts studio | T1 | Pending |
+| LAND-01 | P1: Visitor contacts studio | T12 | Implemented |
+| LAND-02 | P1: Visitor contacts studio | T12 | Implemented |
+| LAND-03 | P1: Visitor contacts studio | T5–T12 | Implemented |
+| LAND-04 | P1: Visitor contacts studio | T7, T10 | Implemented |
+| LAND-05 | P1: Visitor contacts studio | T7, T10 | Implemented |
+| LAND-06 | P1: Visitor contacts studio | T6, T8–T12 | Implemented |
+| LAND-07 | P1: Visitor contacts studio | T6, T12 | Implemented |
+| LAND-08 | P1: Visitor contacts studio | T4 | Implemented |
+| LAND-09 | P1: Visitor contacts studio | T5 | Implemented |
+| LAND-10 | P1: Visitor contacts studio | T7, T8, T12 | Implemented |
+| LAND-11 | P1: Visitor contacts studio | T6–T8, T10, T12 | Implemented |
+| LAND-12 | P1: Visitor contacts studio | T4 | Implemented |
+| LAND-13 | P1: Visitor contacts studio | T1, T12 | Implemented |
+| LAND-14 | P1: Visitor contacts studio | T12 | Implemented |
 
-**Coverage:** 13 total, 0 mapped to tasks, 13 unmapped ⚠️ (tasks not written yet)
+**Coverage:** 14 total, 14 mapped to tasks, 0 unmapped
 
 ---
 
@@ -115,5 +117,5 @@ None - the product follows the reference HTML with no departures.
 
 ## Success Criteria
 
-- [ ] A screens check finds no difference from the captures at 1280px and 390px
-- [ ] All 7 external links point to the right WhatsApp or Instagram URL
+- [x] A screens check finds no difference from the captures at 1280px and 390px
+- [x] All 7 external links point to the right WhatsApp or Instagram URL

@@ -39,5 +39,9 @@ test("font fallbacks when web fonts fail", async ({ page }) => {
   });
 
   expect(fonts.h1Family).toMatch(/Georgia/i);
-  expect(fonts.bodyFamily).toMatch(/Helvetica Neue|Arial/i);
+  expect(fonts.bodyFamily).toMatch(/Helvetica Neue/i);
+  expect(fonts.bodyFamily).toMatch(/Arial/i);
+  const body = fonts.bodyFamily.toLowerCase();
+  expect(body.indexOf("helvetica neue")).toBeGreaterThan(-1);
+  expect(body.indexOf("arial")).toBeGreaterThan(body.indexOf("helvetica neue"));
 });
