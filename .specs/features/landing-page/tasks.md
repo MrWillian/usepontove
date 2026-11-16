@@ -90,8 +90,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] A smoke test renders a component and passes with `npx vitest run`
-- [ ] Test count: 1 test passes
+- [x] A smoke test renders a component and passes with `npx vitest run`
+- [x] Test count: 1 test passes
 
 **Tests**: unit
 **Gate**: quick
