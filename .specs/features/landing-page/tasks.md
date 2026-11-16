@@ -164,8 +164,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit tests: each nav link's text and `href`; logo `href="#"` and aria-label
-- [ ] Gate passes; test count: +4 unit tests
+- [x] Unit tests: each nav link's text and `href`; logo `href="#"` and aria-label
+- [x] Gate passes; test count: +4 unit tests
 
 **Tests**: unit
 **Gate**: quick
