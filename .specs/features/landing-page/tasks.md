@@ -182,8 +182,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit tests: texts; WhatsApp button → `https://wa.me/5577998008300`, Instagram → `https://instagram.com/usepontove`, both `target="_blank"` `rel="noopener"`; placeholder text
-- [ ] Gate passes; test count: +4 unit tests
+- [x] Unit tests: texts; WhatsApp button → `https://wa.me/5577998008300`, Instagram → `https://instagram.com/usepontove`, both `target="_blank"` `rel="noopener"`; placeholder text
+- [x] Gate passes; test count: +4 unit tests
 
 **Tests**: unit
 **Gate**: quick
