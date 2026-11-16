@@ -8,9 +8,9 @@ Ponto Vê Ateliê, a crochet studio in Bahia, has no website. Customers find it 
 
 ## Goals
 
-- [ ] The landing page matches the reference HTML (`captures/reference.html`) at 1280px and 390px wide
-- [ ] Every contact link opens the studio's WhatsApp or Instagram
-- [ ] The project is ready to grow into a catalog and shop without changing the stack
+- [x] The landing page matches the reference HTML (`captures/reference.html`) at 1280px and 390px wide
+- [x] Every contact link opens the studio's WhatsApp or Instagram
+- [x] The project is ready to grow into a catalog and shop without changing the stack
 
 ## Out of Scope
 
@@ -117,5 +117,5 @@ None - the product follows the reference HTML with no departures.
 
 ## Success Criteria
 
-- [ ] A screens check finds no difference from the captures at 1280px and 390px
-- [ ] All 7 external links point to the right WhatsApp or Instagram URL
+- [x] A screens check finds no difference from the captures at 1280px and 390px
+- [x] All 7 external links point to the right WhatsApp or Instagram URL

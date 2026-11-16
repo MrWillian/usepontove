@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: none - design inline (one static page; stack fixed by AD-001)
-**Status**: In Progress
+**Status**: Done
 **Approved**: 2026-11-15 - user: "tasks approved"
 **Build**: `npm run build; npx tsc --noEmit; npm run lint`
 **Run unit**: `npx vitest run --reporter=verbose`
