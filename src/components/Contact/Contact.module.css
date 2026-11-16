@@ -1,0 +1,24 @@
+.contact { background: var(--cafe); color: var(--creme); padding: 104px 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.contact :global(.eyebrow) { color: var(--areia); }
+.contact :global(p.lead) { color: var(--areia); margin-bottom: 36px; }
+.contact :global(.btn-primary) { background: var(--creme); color: var(--cafe); }
+.contact :global(.btn-primary):hover { background: var(--linho); }
+.list { list-style: none; border-top: 1px solid rgba(252, 246, 234, .18); }
+.list li { border-bottom: 1px solid rgba(252, 246, 234, .18); }
+.list a, .list div {
+  display: flex; align-items: center; gap: 18px; padding: 22px 0;
+}
+.list svg { width: 22px; height: 22px; flex: none; color: var(--areia); }
+.label { display: block; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--areia); }
+.value { font-family: var(--serif); font-size: 24px; font-variant-numeric: lining-nums; }
+.list a:hover .value { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 860px) {
+  .contact { padding: 72px 0; }
+  .grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+@media (max-width: 480px) {
+  .value { font-size: 21px; }
+}

@@ -218,8 +218,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit tests: `id="como-funciona"`, head texts, three card titles and texts in order
-- [ ] Gate passes; test count: +3 unit tests
+- [x] Unit tests: `id="como-funciona"`, head texts, three card titles and texts in order
+- [x] Gate passes; test count: +3 unit tests
 
 **Tests**: unit
 **Gate**: quick
