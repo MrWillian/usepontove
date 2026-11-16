@@ -84,15 +84,15 @@ Remaining dimensions N/A for this scope: no input, persistence, auth, concurrenc
 | -------------- | ----- | ----- | ------ |
 | LAND-01 | P1: Visitor contacts studio | Tasks | Pending |
 | LAND-02 | P1: Visitor contacts studio | Tasks | Pending |
-| LAND-03 | P1: Visitor contacts studio | Tasks | Pending |
-| LAND-04 | P1: Visitor contacts studio | Tasks | Pending |
-| LAND-05 | P1: Visitor contacts studio | Tasks | Pending |
-| LAND-06 | P1: Visitor contacts studio | Tasks | Pending |
-| LAND-07 | P1: Visitor contacts studio | Tasks | Pending |
+| LAND-03 | P1: Visitor contacts studio | T5–T11 | Pending |
+| LAND-04 | P1: Visitor contacts studio | T7, T10 | Pending |
+| LAND-05 | P1: Visitor contacts studio | T7, T10 | Pending |
+| LAND-06 | P1: Visitor contacts studio | T6, T8–T10 | Pending |
+| LAND-07 | P1: Visitor contacts studio | T6 | Pending |
 | LAND-08 | P1: Visitor contacts studio | T4 | Pending |
 | LAND-09 | P1: Visitor contacts studio | T5 | Pending |
-| LAND-10 | P1: Visitor contacts studio | Tasks | Pending |
-| LAND-11 | P1: Visitor contacts studio | Tasks | Pending |
+| LAND-10 | P1: Visitor contacts studio | T7, T8 | Pending |
+| LAND-11 | P1: Visitor contacts studio | T6–T8, T10 | Pending |
 | LAND-12 | P1: Visitor contacts studio | T4 | Pending |
 | LAND-13 | P1: Visitor contacts studio | T1 | Pending |
 

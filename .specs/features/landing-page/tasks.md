@@ -236,8 +236,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit tests: `id="contato"`; "Chamar no WhatsApp" and the WhatsApp row → `https://wa.me/5577998008300`; Instagram row → `https://instagram.com/usepontove`; all `target="_blank"` `rel="noopener"`; location text is not a link
-- [ ] Gate passes; test count: +4 unit tests
+- [x] Unit tests: `id="contato"`; "Chamar no WhatsApp" and the WhatsApp row → `https://wa.me/5577998008300`; Instagram row → `https://instagram.com/usepontove`; all `target="_blank"` `rel="noopener"`; location text is not a link
+- [x] Gate passes; test count: +4 unit tests
 
 **Tests**: unit
 **Gate**: quick
@@ -254,8 +254,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit test: both texts
-- [ ] Gate passes; test count: +1 unit test
+- [x] Unit test: both texts
+- [x] Gate passes; test count: +1 unit test
 
 **Tests**: unit
 **Gate**: quick
