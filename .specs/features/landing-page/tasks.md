@@ -320,8 +320,8 @@ Proof: run e2e | ✓ [desktop] tokens.spec.ts root defines the six palette colou
 **C11** - The title is "Ponto Vê Ateliê" and the description is the spec's sentence (LAND-09, AC 9)
 Proof: run unit | ✓ layout > metadata has the title and description from the reference
 
-**C12** - The placeholders "Foto de destaque de uma peça" and "Foto da artesã ou do ateliê" render as Linho blocks (LAND-10, AC 10)
-Proof: run e2e | ✓ [desktop] landing.spec.ts photo placeholders are Linho blocks
+**C12** - The hero placeholder "Foto de destaque de uma peça" renders as a Linho block (LAND-10, AC 10)
+Proof: run e2e | ✓ [desktop] landing.spec.ts hero photo placeholder is a Linho block
 
 **C13** - At 860px the nav links are hidden and the hero, about and contact columns stack (LAND-11, AC 11)
 Proof: run e2e | ✓ [desktop] landing.spec.ts at 860px nav hides and columns stack
@@ -332,12 +332,15 @@ Proof: run e2e | ✓ [desktop] tokens.spec.ts font fallbacks when web fonts fail
 **C15** - With JavaScript disabled every section and the 5 external links render (LAND-13, Edge 2)
 Proof: run e2e | ✓ [desktop] landing.spec.ts renders fully without JavaScript
 
+**C16** - The about placeholder "Foto da artesã ou do ateliê" renders as a Creme block on the Linho Sobre section (LAND-14, AC 12)
+Proof: run e2e | ✓ [desktop] landing.spec.ts about photo placeholder is a Creme block
+
 ---
 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** Verifier (returned) and screens (returned) at 57cbe2f
 **Walked:** P1, open `/` with no sign-in. At 1280×800 Chrome: page shows header, hero, Sobre, Como funciona, Contato and footer; nav Sobre / Como funciona / Contato scroll to `#sobre` / `#como-funciona` / `#contato`; logo returns to the top; Fale no WhatsApp is `https://wa.me/5577998008300` and Ver no Instagram is `https://instagram.com/usepontove`. At 390×844: nav hidden, hero buttons full width. Pictures saved as `captures/landing-desktop-1280.running.png` and `captures/landing-mobile-390.running.png` from those window sizes, full page.
 
 ---

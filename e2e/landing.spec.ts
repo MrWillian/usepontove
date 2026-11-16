@@ -78,18 +78,20 @@ test("logo scrolls to the top", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(2);
 });
 
-test("photo placeholders are Linho blocks", async ({ page }) => {
+test("hero photo placeholder is a Linho block", async ({ page }) => {
   await page.goto("/");
-  const photos = page.locator(".photo");
-  await expect(photos).toHaveCount(2);
-  await expect(photos.nth(0)).toContainText("Foto de destaque");
-  await expect(photos.nth(1)).toContainText("Foto da artesã");
+  const hero = page.locator(".photo").nth(0);
+  await expect(hero).toContainText("Foto de destaque");
+  const background = await hero.evaluate((node) => getComputedStyle(node).backgroundColor);
+  expect(background).toBe("rgb(234, 221, 205)");
+});
 
-  const backgrounds = await photos.evaluateAll((nodes) =>
-    nodes.map((node) => getComputedStyle(node).backgroundColor),
-  );
-  expect(backgrounds[0]).toBe("rgb(234, 221, 205)");
-  expect(backgrounds[1]).toBe("rgb(252, 246, 234)");
+test("about photo placeholder is a Creme block", async ({ page }) => {
+  await page.goto("/");
+  const about = page.locator("#sobre .photo");
+  await expect(about).toContainText("Foto da artesã");
+  const background = await about.evaluate((node) => getComputedStyle(node).backgroundColor);
+  expect(background).toBe("rgb(252, 246, 234)");
 });
 
 test("at 860px nav hides and columns stack", async ({ page }) => {

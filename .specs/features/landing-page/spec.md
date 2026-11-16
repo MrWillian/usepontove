@@ -64,6 +64,7 @@ Ponto Vê Ateliê, a crochet studio in Bahia, has no website. Customers find it 
 9. The system SHALL set the page title to "Ponto Vê Ateliê" and the meta description to "Peças de crochê feitas 100% à mão na Bahia, com envio para todo o Brasil. Peças prontas e sob medida." <!-- LAND-09 -->
 10. The system SHALL show the photo placeholders "Foto de destaque de uma peça" (hero) and "Foto da artesã ou do ateliê" (about) as Linho blocks <!-- LAND-10 -->
 11. WHILE the window is 860px wide or narrower the system SHALL hide the nav links and stack the hero, about and contact columns <!-- LAND-11 -->
+12. The system SHALL show the about placeholder "Foto da artesã ou do ateliê" as a Creme block on the Linho Sobre section, as in `captures/reference.html` <!-- LAND-14 -->
 
 **Independent Test**: Run `npm run dev`, open `/` at 1280px and at 390px, compare with the captures, and click every link.
 
@@ -95,8 +96,9 @@ Remaining dimensions N/A for this scope: no input, persistence, auth, concurrenc
 | LAND-11 | P1: Visitor contacts studio | T6–T8, T10, T12 | Implemented |
 | LAND-12 | P1: Visitor contacts studio | T4 | Implemented |
 | LAND-13 | P1: Visitor contacts studio | T1, T12 | Implemented |
+| LAND-14 | P1: Visitor contacts studio | T12 | Implemented |
 
-**Coverage:** 13 total, 13 mapped to tasks, 0 unmapped
+**Coverage:** 14 total, 14 mapped to tasks, 0 unmapped
 
 ---
 
