@@ -1,0 +1,20 @@
+.how { padding: 104px 0; }
+.head { text-align: center; margin-bottom: 56px; }
+.head p { color: var(--mocha); max-width: 48ch; margin: 0 auto; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card {
+  border: 1px solid var(--linho); border-radius: 24px;
+  padding: 36px 32px; background: #fff8ee;
+}
+.icon {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--linho); color: var(--cafe);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 22px;
+}
+.icon svg { width: 24px; height: 24px; }
+.card p { color: var(--mocha); font-size: 16px; }
+
+@media (max-width: 860px) {
+  .how { padding: 72px 0; }
+  .cards { grid-template-columns: 1fr; }
+}

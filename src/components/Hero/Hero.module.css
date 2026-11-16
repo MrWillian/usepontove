@@ -1,0 +1,16 @@
+.hero { padding: 88px 0 104px; }
+.grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+.hero h1 { margin-bottom: 22px; }
+.hero h1 em { font-style: italic; color: var(--mocha); }
+.hero :global(.lead) { margin-bottom: 36px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero :global(.photo) { aspect-ratio: 4 / 5; }
+
+@media (max-width: 860px) {
+  .hero { padding: 56px 0 72px; }
+  .grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+@media (max-width: 480px) {
+  .actions :global(.btn) { width: 100%; justify-content: center; }
+}

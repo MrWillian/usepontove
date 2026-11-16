@@ -127,9 +127,9 @@ T11 → T12
 
 **Done when**:
 
-- [ ] e2e: `:root` exposes the six colours with their hex values
-- [ ] e2e: with Google fonts blocked, `h1` uses Georgia and `body` Helvetica Neue/Arial
-- [ ] Gate passes; test count: +2 e2e tests per project
+- [x] e2e: `:root` exposes the six colours with their hex values
+- [x] e2e: with Google fonts blocked, `h1` uses Georgia and `body` Helvetica Neue/Arial
+- [x] Gate passes; test count: +2 e2e tests per project
 
 **Tests**: e2e
 **Gate**: full
@@ -146,8 +146,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit tests: `metadata.title` and `metadata.description` equal the spec values; `<html lang="pt-BR">`
-- [ ] Gate passes; test count: +3 unit tests
+- [x] Unit tests: `metadata.title` and `metadata.description` equal the spec values; `<html lang="pt-BR">`
+- [x] Gate passes; test count: +3 unit tests
 
 **Tests**: unit
 **Gate**: quick
@@ -164,8 +164,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit tests: each nav link's text and `href`; logo `href="#"` and aria-label
-- [ ] Gate passes; test count: +4 unit tests
+- [x] Unit tests: each nav link's text and `href`; logo `href="#"` and aria-label
+- [x] Gate passes; test count: +4 unit tests
 
 **Tests**: unit
 **Gate**: quick
@@ -182,8 +182,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit tests: texts; WhatsApp button → `https://wa.me/5577998008300`, Instagram → `https://instagram.com/usepontove`, both `target="_blank"` `rel="noopener"`; placeholder text
-- [ ] Gate passes; test count: +4 unit tests
+- [x] Unit tests: texts; WhatsApp button → `https://wa.me/5577998008300`, Instagram → `https://instagram.com/usepontove`, both `target="_blank"` `rel="noopener"`; placeholder text
+- [x] Gate passes; test count: +4 unit tests
 
 **Tests**: unit
 **Gate**: quick
@@ -200,8 +200,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit tests: `id="sobre"`, texts, placeholder text
-- [ ] Gate passes; test count: +3 unit tests
+- [x] Unit tests: `id="sobre"`, texts, placeholder text
+- [x] Gate passes; test count: +3 unit tests
 
 **Tests**: unit
 **Gate**: quick
@@ -218,8 +218,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit tests: `id="como-funciona"`, head texts, three card titles and texts in order
-- [ ] Gate passes; test count: +3 unit tests
+- [x] Unit tests: `id="como-funciona"`, head texts, three card titles and texts in order
+- [x] Gate passes; test count: +3 unit tests
 
 **Tests**: unit
 **Gate**: quick
@@ -236,8 +236,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit tests: `id="contato"`; "Chamar no WhatsApp" and the WhatsApp row → `https://wa.me/5577998008300`; Instagram row → `https://instagram.com/usepontove`; all `target="_blank"` `rel="noopener"`; location text is not a link
-- [ ] Gate passes; test count: +4 unit tests
+- [x] Unit tests: `id="contato"`; "Chamar no WhatsApp" and the WhatsApp row → `https://wa.me/5577998008300`; Instagram row → `https://instagram.com/usepontove`; all `target="_blank"` `rel="noopener"`; location text is not a link
+- [x] Gate passes; test count: +4 unit tests
 
 **Tests**: unit
 **Gate**: quick
@@ -254,8 +254,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit test: both texts
-- [ ] Gate passes; test count: +1 unit test
+- [x] Unit test: both texts
+- [x] Gate passes; test count: +1 unit test
 
 **Tests**: unit
 **Gate**: quick

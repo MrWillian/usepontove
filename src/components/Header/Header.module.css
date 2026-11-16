@@ -1,0 +1,12 @@
+.header { border-bottom: 1px solid var(--linho); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+.logo { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.logoName { font-family: var(--serif); font-size: 30px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.logoSub { font-size: 10px; letter-spacing: .5em; text-transform: uppercase; color: var(--mocha); margin-top: 4px; padding-left: .5em; }
+.navLinks { display: flex; gap: 36px; font-size: 15px; }
+.navLinks a { color: var(--mocha); }
+.navLinks a:hover { color: var(--cafe); }
+
+@media (max-width: 860px) {
+  .navLinks { display: none; }
+}
