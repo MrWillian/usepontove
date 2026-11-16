@@ -200,8 +200,8 @@ T11 → T12
 
 **Done when**:
 
-- [ ] Unit tests: `id="sobre"`, texts, placeholder text
-- [ ] Gate passes; test count: +3 unit tests
+- [x] Unit tests: `id="sobre"`, texts, placeholder text
+- [x] Gate passes; test count: +3 unit tests
 
 **Tests**: unit
 **Gate**: quick
