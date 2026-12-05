@@ -40,6 +40,7 @@ The site shows the studio but none of its pieces. Pieces are shown today only th
 | Free-plan pause | Scheduled GitHub Action reads Supabase every 3 days (under the 7-day pause window) | User chose "Ping semanal automático (Recomendado)"; the option described every 3 days, which stays clear of the 7-day window | y - user approved the spec with this default ("semanal" label, every 3 days kept) |
 | Order | Newest first, on `/pecas` and `/admin` | No manual ordering requested; newest work leads | y - user approved the spec with this default |
 | Text limits | Name 1-80 characters, description 1-600 characters, both trimmed | Fits a card; prevents empty or runaway text | y - user approved the spec with this default |
+| Over-limit messages | "Use no máximo 80 caracteres." (Nome), "Use no máximo 600 caracteres." (Descrição) | 2026-12-05: asked; user chose "\"Use no máximo 80/600 caracteres.\" (Recomendado)" | y |
 | Photo limits | JPEG, PNG or WebP, up to 5 MB; on a phone the picker offers the camera | Phone photos fit under 5 MB; the gallery stays light | y - user approved the spec with this default |
 | UI texts | The pt-BR texts quoted in the criteria below | No capture exists; written in the landing's tone | y - user approved the spec with this default |
 | Freshness of `/pecas` | A change shows on the next load of `/pecas` (the page is revalidated when a piece is saved or removed) | The artisan checks her change right away | y - user approved the spec with this default |

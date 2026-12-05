@@ -812,8 +812,8 @@ Proof: run unit | ✓ PecaCard > renders markup in name and description as text
 
 ## Handoff
 
-**Settled mid-build:** 2026-12-04 - execution mode: user chose sub-agents ("Quero fazer com sub-agentes, me informe como seria essa execução"); batches B1-B4 above. Tasks not approved yet.
-**Dispatched:** B1 (T1-T5, sonnet) at 8d7e8b1 - sent 2026-12-04, returned 2026-12-04 at b29cf91 (46 vitest pass)
+**Settled mid-build:** 2026-12-04 - execution mode: user chose sub-agents ("Quero fazer com sub-agentes, me informe como seria essa execução"); batches B1-B4 above. Tasks approved later the same day. 2026-12-05 - landing text-parity test: user chose "Ajustar o teste (Recomendado)" (fixed in 02835a4). Over-limit messages: user chose "Use no máximo 80/600 caracteres." (Recomendado).
+**Dispatched:** B1 (T1-T5, sonnet) at 8d7e8b1 - sent 2026-12-04, returned 2026-12-04 at b29cf91 (46 vitest pass); B2 (T6-T11, sonnet) at 02835a4 - sent 2026-12-05
 **Walked:** none
 
 ---
