@@ -318,8 +318,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Tests for each named criterion, including a name with `<b>` and quotes rendered as text
-- [ ] Gate check passes: `npx vitest run`
+- [x] Tests for each named criterion, including a name with `<b>` and quotes rendered as text
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
