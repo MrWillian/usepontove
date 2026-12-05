@@ -130,6 +130,7 @@ Visitors never touch the session: `/pecas` reads with a cookie-less client insid
 - **Purpose**: `/pecas` for visitors.
 - **Location**: `src/app/pecas/page.tsx`, `src/lib/pecas/queries.ts` (`getPecasPublic()` with `'use cache'`, `cacheTag("pecas")`, `cacheLife("hours")`; a failed read throws, so it is never cached), `src/components/Gallery/Gallery.tsx`, `src/components/Gallery/PecaCard.tsx`
 - **Interfaces**: `<Gallery pecas={Peca[]} />`; the page catches a failed read and renders the GAL-05 message; empty list → GAL-04 text
+- **Rendering**: the page's shell (Header, heading, Footer) is static; the gallery is an async child behind `<Suspense>` that calls `await connection()` before `getPecasPublic()`. The build never needs Supabase, and a failed read is never baked into the static shell; successful reads still come from the `pecas`-tagged cache. (Added 2026-12-05 before B3: without it the build would prerender the gallery with no Supabase reachable.)
 - **Reuses**: Header, Footer, `whatsappHref`, `next/image` (`remotePatterns` from the Supabase URL)
 
 ### Admin screens
