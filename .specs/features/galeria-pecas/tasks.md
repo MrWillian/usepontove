@@ -280,8 +280,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Tests: `/admin` signed out → 307 to `/admin/login`; `/admin/pecas/nova` signed out → same; `/admin/login` signed out → passes; `/admin` signed in → passes
-- [ ] Gate check passes: `npx vitest run`
+- [x] Tests: `/admin` signed out → 307 to `/admin/login`; `/admin/pecas/nova` signed out → same; `/admin/login` signed out → passes; `/admin` signed in → passes
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
