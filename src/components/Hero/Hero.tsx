@@ -47,7 +47,7 @@ export function Hero() {
         </div>
         <div className={`photo ${styles.photo}`}>
           <Image
-            src="/images/destaque-peca.jpg"
+            src="/images/peca-destaque.jpg"
             alt="Peça de crochê creme com aplicações prateadas, exposta em manequim"
             fill
             sizes="(max-width: 860px) 100vw, 45vw"
