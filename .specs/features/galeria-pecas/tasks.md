@@ -337,8 +337,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Tests: three pieces → three cards in order; empty; error
-- [ ] Gate check passes: `npx vitest run`
+- [x] Tests: three pieces → three cards in order; empty; error
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
