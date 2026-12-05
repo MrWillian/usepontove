@@ -130,8 +130,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] The SQL holds every column, check, policy and bucket setting listed in the design
-- [ ] Build gate passes
+- [x] The SQL holds every column, check, policy and bucket setting listed in the design
+- [x] Build gate passes
 
 **Tests**: none
 **Gate**: build
