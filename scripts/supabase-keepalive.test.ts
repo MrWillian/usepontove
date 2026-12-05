@@ -3,9 +3,11 @@ import { execFile } from "node:child_process";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import path from "node:path";
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 const SCRIPT = path.join(process.cwd(), "scripts/supabase-keepalive.sh");
+const WORKFLOW = path.join(process.cwd(), ".github/workflows/supabase-keepalive.yml");
 const KEY = "test-publishable-key";
 
 type Seen = { path: string; apikey: string | undefined };
@@ -75,5 +77,16 @@ describe("keepalive script", () => {
     expect(missingKey.code).not.toBe(0);
     expect(missingKey.stderr).toContain("SUPABASE_PUBLISHABLE_KEY");
     expect(seen).toHaveLength(0);
+  });
+});
+
+describe("keepalive workflow", () => {
+  it("runs every 3 days with both secrets", () => {
+    const yml = readFileSync(WORKFLOW, "utf8");
+    expect(yml).toContain('- cron: "0 12 */3 * *"');
+    expect(yml).toContain("workflow_dispatch:");
+    expect(yml).toContain("run: bash scripts/supabase-keepalive.sh");
+    expect(yml).toContain("SUPABASE_URL: ${{ secrets.SUPABASE_URL }}");
+    expect(yml).toContain("SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}");
   });
 });

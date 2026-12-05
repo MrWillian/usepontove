@@ -644,8 +644,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Test reads the workflow: the cron, the manual trigger, the script step and both secrets
-- [ ] Gate check passes: `npx vitest run`
+- [x] Test reads the workflow: the cron, the manual trigger, the script step and both secrets
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
