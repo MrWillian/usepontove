@@ -11,9 +11,20 @@ function normalize(text: string) {
   return text.replace(/\s+/g, " ").trim();
 }
 
+// The reference's photo placeholders were replaced by real photos
+// (commits 6e6b046, 39de5ee); their labels no longer render.
+const REPLACED_PLACEHOLDERS = [
+  "FOTO DE DESTAQUE DE UMA PEÇA",
+  "FOTO DA ARTESÃ OU DO ATELIÊ",
+];
+
 async function referenceBodyText(page: Page) {
   await page.setContent(readFileSync(REFERENCE, "utf8"));
-  return normalize(await page.locator("body").innerText());
+  let text = normalize(await page.locator("body").innerText());
+  for (const label of REPLACED_PLACEHOLDERS) {
+    text = normalize(text.replace(label, ""));
+  }
+  return text;
 }
 
 async function sectionTop(page: Page, id: string) {
