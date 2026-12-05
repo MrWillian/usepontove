@@ -149,8 +149,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Its own tests show insert → select returns the row, a failing switch returns `{ error }`, `getClaims` returns null claims when signed out
-- [ ] Gate check passes: `npx vitest run`
+- [x] Its own tests show insert → select returns the row, a failing switch returns `{ error }`, `getClaims` returns null claims when signed out
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
