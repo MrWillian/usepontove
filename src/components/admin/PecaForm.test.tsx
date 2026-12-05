@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getRedirectError } from "next/dist/client/components/redirect";
 import type { ActionError, SavePecaInput } from "@/app/admin/actions";
 import type { Peca } from "@/lib/pecas/repo";
 import { PecaForm } from "./PecaForm";
@@ -38,8 +39,14 @@ type Save = (input: SavePecaInput) => Promise<ActionError>;
 let unsettled: ((result: ActionError) => void)[] = [];
 
 function renderForm(
-  options: { mode?: "create" | "edit"; save?: Save; bucket?: ReturnType<typeof fakeBucket> } = {},
+  options: {
+    mode?: "create" | "edit";
+    save?: Save;
+    bucket?: ReturnType<typeof fakeBucket>;
+    hasSession?: boolean;
+  } = {},
 ) {
+  const goToLogin = vi.fn();
   const bucket = options.bucket ?? fakeBucket();
   // By default the action behaves like a successful save: it redirects, so
   // the call does not settle while the test looks at the form.
@@ -58,9 +65,11 @@ function renderForm(
       save={save}
       upload={bucket.upload}
       removeUpload={bucket.removeUpload}
+      hasSession={async () => options.hasSession ?? true}
+      goToLogin={goToLogin}
     />,
   );
-  return { bucket, save };
+  return { bucket, save, goToLogin };
 }
 
 const nome = () => screen.getByLabelText("Nome");
@@ -246,5 +255,67 @@ describe("PecaForm", () => {
       fotoPath: undefined,
     });
     expect(bucket.upload).not.toHaveBeenCalled();
+  });
+
+  it("sends an expired session to /admin/login without uploading", async () => {
+    const { bucket, save, goToLogin } = renderForm({ hasSession: false });
+    fill({ nome: "Bolsa rosa", descricao: "Crochê.", foto: jpeg() });
+    fireEvent.click(salvar());
+
+    await waitFor(() => expect(goToLogin).toHaveBeenCalledTimes(1));
+    expect(bucket.upload).not.toHaveBeenCalled();
+    expect(save).not.toHaveBeenCalled();
+    expect(bucket.files.size).toBe(0);
+  });
+
+  it("removes the upload and rethrows when saving redirects to /admin/login", async () => {
+    const redirectError = getRedirectError("/admin/login", "replace");
+    const bucket = fakeBucket();
+    const onError = vi.fn();
+    const handler = (event: ErrorEvent) => {
+      event.preventDefault();
+      onError(event.error);
+    };
+    window.addEventListener("error", handler);
+    try {
+      renderForm({
+        bucket,
+        save: async () => {
+          throw redirectError;
+        },
+      });
+      fill({ nome: "Bolsa rosa", descricao: "Crochê.", foto: jpeg() });
+      fireEvent.click(salvar());
+
+      await waitFor(() => expect(bucket.removeUpload).toHaveBeenCalledTimes(1));
+      expect(bucket.files.size).toBe(0);
+      await waitFor(() => expect(onError).toHaveBeenCalled());
+      expect(onError.mock.calls[0][0]).toBe(redirectError);
+    } finally {
+      window.removeEventListener("error", handler);
+    }
+  });
+
+  it("keeps the upload when saving redirects to /admin?ok=salva", async () => {
+    const bucket = fakeBucket();
+    const handler = (event: ErrorEvent) => event.preventDefault();
+    window.addEventListener("error", handler);
+    try {
+      const { save } = renderForm({
+        bucket,
+        save: async () => {
+          throw getRedirectError("/admin?ok=salva", "replace");
+        },
+      });
+      fill({ nome: "Bolsa rosa", descricao: "Crochê.", foto: jpeg() });
+      fireEvent.click(salvar());
+
+      await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(bucket.removeUpload).not.toHaveBeenCalled();
+      expect(bucket.files.size).toBe(1);
+    } finally {
+      window.removeEventListener("error", handler);
+    }
   });
 });

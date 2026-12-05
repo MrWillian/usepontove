@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { unstable_rethrow } from "next/navigation";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
+import { getURLFromRedirectError } from "next/dist/client/components/redirect";
 import { useState, useTransition, type FormEvent } from "react";
 import type { ActionError, SavePecaInput } from "@/app/admin/actions";
 import { fotoUrl, type Peca } from "@/lib/pecas/repo";
@@ -22,9 +24,17 @@ type Props = {
   save: (input: SavePecaInput) => Promise<ActionError>;
   upload: (path: string, file: File) => Promise<void>;
   removeUpload: (path: string) => Promise<void>;
+  hasSession: () => Promise<boolean>;
+  goToLogin: () => void;
 };
 
-export function PecaForm({ mode, peca, save, upload, removeUpload }: Props) {
+const LOGIN_PATH = "/admin/login";
+
+function redirectsToLogin(thrown: unknown) {
+  return isRedirectError(thrown) && getURLFromRedirectError(thrown) === LOGIN_PATH;
+}
+
+export function PecaForm({ mode, peca, save, upload, removeUpload, hasSession, goToLogin }: Props) {
   const [nome, setNome] = useState(peca?.nome ?? "");
   const [descricao, setDescricao] = useState(peca?.descricao ?? "");
   const [file, setFile] = useState<File | null>(null);
@@ -45,6 +55,11 @@ export function PecaForm({ mode, peca, save, upload, removeUpload }: Props) {
     startTransition(async () => {
       let path: string | undefined;
       if (file) {
+        // A dead session would fail the upload on RLS: send the artisan to login instead.
+        if (!(await hasSession().catch(() => true))) {
+          goToLogin();
+          return;
+        }
         path = fotoPath(crypto.randomUUID(), file.type);
         try {
           await upload(path, file);
@@ -60,6 +75,9 @@ export function PecaForm({ mode, peca, save, upload, removeUpload }: Props) {
         // redirect error, which must reach the router untouched.
         result = await save({ id: peca?.id, nome, descricao, fotoPath: path });
       } catch (thrown) {
+        // Session gone: the photo will never be used. A redirect to /admin
+        // after a successful save keeps it.
+        if (path && redirectsToLogin(thrown)) await removeUpload(path).catch(() => {});
         unstable_rethrow(thrown);
         result = { error: SAVE_ERROR };
       }
