@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 3,
+  "next_id": 7,
   "lessons": [
     {
       "id": "L-001",
@@ -40,6 +40,78 @@
       ],
       "created": "2026-11-16T01:18:32Z",
       "last_seen": "2026-11-16T01:18:32Z"
+    },
+    {
+      "id": "L-003",
+      "key": "weak_test::a supabase fake must enforce the same storage rls as the real project remove needs select and delete otherwise a missing policy passes every test prove storage rules with a walk on the real project",
+      "text": "A Supabase fake must enforce the same storage RLS as the real project (remove needs select and delete); otherwise a missing policy passes every test - prove storage rules with a walk on the real project.",
+      "signal": "weak_test",
+      "scope": "supabase",
+      "status": "candidate",
+      "features": [
+        "galeria-pecas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F1 (supabase)"
+      ],
+      "created": "2026-12-05T19:54:35Z",
+      "last_seen": "2026-12-05T19:54:35Z"
+    },
+    {
+      "id": "L-004",
+      "key": "gate_fail::under cachecomponents await io before supabase getclaims it reads date now and next blocks the route during prerender",
+      "text": "Under cacheComponents, await io() before supabase getClaims(): it reads Date.now() and Next blocks the route during prerender.",
+      "signal": "gate_fail",
+      "scope": "src/lib/auth.ts",
+      "status": "candidate",
+      "features": [
+        "galeria-pecas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "18d8158 (src/lib/auth.ts)"
+      ],
+      "created": "2026-12-05T19:54:35Z",
+      "last_seen": "2026-12-05T19:54:35Z"
+    },
+    {
+      "id": "L-005",
+      "key": "ac_gap::the global reset sets margin 0 on every element a modal dialog needs margin auto back to stay centered",
+      "text": "The global reset sets margin: 0 on every element; a modal <dialog> needs margin: auto back to stay centered.",
+      "signal": "ac_gap",
+      "scope": "src/app/globals.css",
+      "status": "candidate",
+      "features": [
+        "galeria-pecas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "05a8569 (src/app/globals.css)"
+      ],
+      "created": "2026-12-05T19:54:35Z",
+      "last_seen": "2026-12-05T19:54:35Z"
+    },
+    {
+      "id": "L-006",
+      "key": "gate_fail::call io inside createclient before createserverclient the auth client reads date now in its constructor so an io after creating it is too late",
+      "text": "Call io() inside createClient before createServerClient: the auth client reads Date.now() in its constructor, so an io() after creating it is too late.",
+      "signal": "gate_fail",
+      "scope": "src/lib/supabase/server.ts",
+      "status": "candidate",
+      "features": [
+        "galeria-pecas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "9fb2ad2 (src/lib/supabase/server.ts)"
+      ],
+      "created": "2026-12-05T21:26:30Z",
+      "last_seen": "2026-12-05T21:26:30Z"
     }
   ]
 }

@@ -32,6 +32,14 @@ describe("Hero", () => {
     expect(link).toHaveAttribute("rel", "noopener");
   });
 
+  it("Ver peças links to /pecas", () => {
+    render(<Hero />);
+    expect(screen.getByRole("link", { name: "Ver peças" })).toHaveAttribute(
+      "href",
+      "/pecas",
+    );
+  });
+
   it("shows the featured piece photo", () => {
     render(<Hero />);
     expect(

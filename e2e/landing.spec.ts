@@ -11,9 +11,32 @@ function normalize(text: string) {
   return text.replace(/\s+/g, " ").trim();
 }
 
+// The reference's photo placeholders were replaced by real photos
+// (commits 6e6b046, 39de5ee); their labels no longer render.
+const REPLACED_PLACEHOLDERS = [
+  "FOTO DE DESTAQUE DE UMA PEÇA",
+  "FOTO DA ARTESÃ OU DO ATELIÊ",
+];
+
+// GAL-06 added a "Peças" link after "Contato" in the header menu; the
+// reference was captured before it, so the expected nav text gets it here.
+const NAV_TEXT = "Sobre Como funciona Contato";
+const NAV_TEXT_WITH_PECAS = "Sobre Como funciona Contato Peças";
+
+// AD-005 (GAL-38, GAL-39): the hero gets a third button "Ver peças" after
+// "Ver no Instagram", visible at every width; the reference predates it.
+const HERO_TEXT = "Ver no Instagram";
+const HERO_TEXT_WITH_PECAS = "Ver no Instagram Ver peças";
+
 async function referenceBodyText(page: Page) {
   await page.setContent(readFileSync(REFERENCE, "utf8"));
-  return normalize(await page.locator("body").innerText());
+  let text = normalize(await page.locator("body").innerText());
+  for (const label of REPLACED_PLACEHOLDERS) {
+    text = normalize(text.replace(label, ""));
+  }
+  text = normalize(text.replace(NAV_TEXT, NAV_TEXT_WITH_PECAS));
+  text = normalize(text.replace(HERO_TEXT, HERO_TEXT_WITH_PECAS));
+  return text;
 }
 
 async function sectionTop(page: Page, id: string) {
@@ -76,6 +99,17 @@ test("logo scrolls to the top", async ({ page }) => {
 
   await page.getByRole("link", { name: "Ponto Vê Ateliê, início" }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(2);
+});
+
+test("Ver peças is visible", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Ver peças" })).toBeVisible();
+});
+
+test("Ver peças opens the gallery", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Ver peças" }).click();
+  await expect(page).toHaveURL(/\/pecas$/);
 });
 
 test("hero photo shows the featured piece", async ({ page }) => {

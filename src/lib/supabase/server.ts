@@ -1,0 +1,33 @@
+import "server-only";
+import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
+import { cookies } from "next/headers";
+
+export async function createClient() {
+  const cookieStore = await cookies();
+  // The auth client reads Date.now() as soon as it is built (session recovery,
+  // token expiry): keep everything after this out of prerenders.
+  await io();
+
+  return createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return cookieStore.getAll();
+        },
+        setAll(cookiesToSet) {
+          try {
+            cookiesToSet.forEach(({ name, value, options }) =>
+              cookieStore.set(name, value, options),
+            );
+          } catch {
+            // Called from a Server Component: cookies are read-only there.
+            // The proxy refreshes the session, so ignoring is safe.
+          }
+        },
+      },
+    },
+  );
+}

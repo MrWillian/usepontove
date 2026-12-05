@@ -31,6 +31,7 @@ Ponto Vê Ateliê, a crochet studio in Bahia, has no website. Customers find it 
 | --------------------- | -------------- | --------- | ---------- |
 | Which reference binds | The HTML binds; the screenshot is the palette preview only | User: "The screenshot is just a preview of the colour palette, consider only the HTML to implement." | y |
 | Photos | Keep the Linho placeholder blocks with their labels | User: "Keep the placeholder, i will put the photos here later" | y |
+| Placeholder labels after the real photos | The text-parity test (`e2e/landing.spec.ts`) drops "Foto de destaque de uma peça" and "Foto da artesã ou do ateliê" from the reference text: commits 6e6b046 and 39de5ee replaced both blocks with real photos | 2026-12-05: asked about the failing test; user chose "Ajustar o teste (Recomendado)" | y |
 | Contact data | WhatsApp (77) 99800-8300 → `https://wa.me/5577998008300`, Instagram `@usepontove` → `https://instagram.com/usepontove`, location "Bahia · envio para todo o Brasil" | User: "Yes." | y |
 | Stack | Next.js (App Router) + TypeScript, page statically generated; Vitest + Testing Library for content and links, Playwright for screenshots | A future shop needs product pages indexed by Google and with link previews for WhatsApp/Instagram shares (server rendering), and server routes for payment webhooks. Vite + React would need a separate backend and an SEO workaround later | n - recommended, waiting for the user |
 | Styling | Plain CSS (CSS Modules plus one global stylesheet with the palette tokens) | The reference is plain CSS; porting it 1:1 keeps the look exact without a new library | y - user approved the spec with this default |
@@ -104,7 +105,11 @@ Remaining dimensions N/A for this scope: no input, persistence, auth, concurrenc
 
 ## Differences from the source
 
-None - the product follows the reference HTML with no departures.
+| Source shows | Product shows | Confirmed |
+| ------------ | ------------- | --------- |
+| Header nav "Sobre · Como funciona · Contato" | Adds "Peças" → `/pecas`; section links become `/#sobre`, `/#como-funciona`, `/#contato` | y - AD-005 |
+| Hero buttons "Fale no WhatsApp", "Ver no Instagram" | Adds "Ver peças" → `/pecas`, visible at every width | y - AD-005 |
+| Logo `href="#"` | Logo links to `/` | y - AD-005 |
 
 ## Sources
 
