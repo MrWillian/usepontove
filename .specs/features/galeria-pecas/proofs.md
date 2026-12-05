@@ -1,6 +1,6 @@
 # galeria-pecas proofs
 
-**HEAD**: 3a5a64c
+**HEAD**: 717c3ae
 **Tree**: clean
 **Shell**: /bin/sh
 **Result**: 64 pass, 0 fail
@@ -77,21 +77,21 @@
 `Run e2e` - exit 0
 
 ```
-  ✓  25 [mobile] › e2e/landing.spec.ts:161:3 › without JavaScript › renders fully without JavaScript (314ms)
-  -  28 [mobile] › e2e/pecas.spec.ts:34:1 › Sobre opens the home page section
-  ✓  26 [mobile] › e2e/pecas.spec.ts:6:1 › shows one card per piece newest first (479ms)
-  ✓  27 [mobile] › e2e/pecas.spec.ts:22:1 › Quero essa peça opens WhatsApp with the piece name in a new tab (424ms)
-  ✓  20 [mobile] › e2e/landing.spec.ts:94:1 › logo scrolls to the top (1.8s)
-  ✓  30 [mobile] › e2e/pecas.spec.ts:43:1 › logo opens the home page (464ms)
-  ✓  31 [mobile] › e2e/pecas.spec.ts:49:1 › no horizontal scroll (443ms)
-  ✓  32 [mobile] › e2e/smoke.spec.ts:3:1 › opens / with HTTP 200 (401ms)
-  ✓  33 [mobile] › e2e/tokens.spec.ts:12:1 › root defines the six palette colours (443ms)
-  ✓  29 [mobile] › e2e/landing.spec.ts:115:1 › hero photo shows the featured piece (696ms)
-  ✓  34 [mobile] › e2e/tokens.spec.ts:26:1 › font fallbacks when web fonts fail (466ms)
-  ✓  21 [mobile] › e2e/landing.spec.ts:79:1 › nav links scroll to their sections (3.5s)
+  ✓  25 [mobile] › e2e/landing.spec.ts:129:1 › at 860px nav hides and columns stack (724ms)
+  ✓  24 [mobile] › e2e/landing.spec.ts:115:1 › hero photo shows the featured piece (690ms)
+  ✓  20 [mobile] › e2e/landing.spec.ts:94:1 › logo scrolls to the top (2.1s)
+  ✓  27 [mobile] › e2e/pecas.spec.ts:6:1 › shows one card per piece newest first (653ms)
+  -  29 [mobile] › e2e/pecas.spec.ts:34:1 › Sobre opens the home page section
+  ✓  28 [mobile] › e2e/pecas.spec.ts:22:1 › Quero essa peça opens WhatsApp with the piece name in a new tab (552ms)
+  ✓  31 [mobile] › e2e/pecas.spec.ts:49:1 › no horizontal scroll (570ms)
+  ✓  33 [mobile] › e2e/tokens.spec.ts:12:1 › root defines the six palette colours (497ms)
+  ✓  32 [mobile] › e2e/smoke.spec.ts:3:1 › opens / with HTTP 200 (598ms)
+  ✓  30 [mobile] › e2e/pecas.spec.ts:43:1 › logo opens the home page (803ms)
+  ✓  34 [mobile] › e2e/tokens.spec.ts:26:1 › font fallbacks when web fonts fail (472ms)
+  ✓  19 [mobile] › e2e/landing.spec.ts:79:1 › nav links scroll to their sections (3.5s)
 
   1 skipped
-  33 passed (20.9s)
+  33 passed (22.2s)
 ```
 
 `Run unit` - exit 0
