@@ -299,8 +299,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Tests (cache functions mocked): returns pieces newest first; tags `pecas`; throws on a Supabase error
-- [ ] Gate check passes: `npx vitest run`
+- [x] Tests (cache functions mocked): returns pieces newest first; tags `pecas`; throws on a Supabase error
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
