@@ -1,8 +1,8 @@
 .about { background: var(--linho); padding: 104px 0; }
 .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
-.about :global(.photo) { aspect-ratio: 4 / 5; }
+.about :global(.photo) { aspect-ratio: 3 / 2; }
 .photo { background: none; padding: 0; position: relative; overflow: hidden; display: block; }
-.image { object-fit: cover; object-position: center top; }
+.image { object-fit: cover; object-position: center; }
 .about p + p { margin-top: 16px; }
 .about p { color: var(--mocha); max-width: 52ch; }
 

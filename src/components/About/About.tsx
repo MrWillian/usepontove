@@ -7,7 +7,7 @@ export function About() {
       <div className={`container ${styles.grid}`}>
         <div className={`photo ${styles.photo}`}>
           <Image
-            src="/images/sobre-atelie.jpg"
+            src="/images/sobre-artesa.jpg"
             alt="Ateliê Ponto Vê com peças de crochê expostas"
             fill
             sizes="(max-width: 860px) 100vw, 45vw"
