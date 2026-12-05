@@ -35,7 +35,7 @@ sequenceDiagram
     participant C as Next cache (tag "pecas")
     A->>F: Nome, Descrição, Foto, "Salvar"
     F->>F: validatePeca (GAL-18..21)
-    F->>S: upload pecas/<uuid>.<ext> (session, RLS)
+    F->>S: upload <uuid>.<ext> to bucket pecas (session, RLS)
     S-->>F: path
     F->>SA: {id?, nome, descricao, fotoPath?}
     SA->>SA: requireArtisan() + validatePeca
@@ -115,7 +115,7 @@ Visitors never touch the session: `/pecas` reads with a cookie-less client insid
 - **Interfaces**:
   - `validatePeca(input: { nome: string; descricao: string; foto?: { type: string; size: number } }, mode: "create" | "edit"): Partial<Record<"nome" | "descricao" | "foto", string>>` - the pt-BR messages of GAL-18..21; photo required only on create (GAL-28)
   - `whatsappHref(nome: string): string` - GAL-03
-  - `fotoPath(id: string, mime: string): string` - `pecas/<uuid>.<ext>`
+  - `fotoPath(id: string, mime: string): string` - `<uuid>.<ext>`, the object path inside bucket `pecas`
 - **Dependencies**: none
 
 ### Piece repository

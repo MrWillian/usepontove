@@ -61,5 +61,5 @@ export function sortNewestFirst<T extends { createdAt: string }>(
 }
 
 export function fotoPath(id: string, mime: string): string {
-  return `pecas/${id}.${FOTO_EXTENSIONS[mime]}`;
+  return `${id}.${FOTO_EXTENSIONS[mime]}`;
 }

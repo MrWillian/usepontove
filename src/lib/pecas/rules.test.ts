@@ -76,8 +76,10 @@ describe("rules", () => {
       { ...valid, nome: "a".repeat(81), descricao: "b".repeat(601) },
       "create",
     );
-    expect(errors.nome).toBeTruthy();
-    expect(errors.descricao).toBeTruthy();
+    expect(errors).toEqual({
+      nome: "Use no máximo 80 caracteres.",
+      descricao: "Use no máximo 600 caracteres.",
+    });
   });
 
   it("validatePeca counts the trimmed text against the limits", () => {
@@ -113,9 +115,9 @@ describe("rules", () => {
     expect(input.map((p) => p.id)).toEqual(["a", "c", "b"]);
   });
 
-  it("fotoPath builds pecas/<id>.<ext> from the mime type", () => {
-    expect(fotoPath("abc", "image/jpeg")).toBe("pecas/abc.jpg");
-    expect(fotoPath("abc", "image/png")).toBe("pecas/abc.png");
-    expect(fotoPath("abc", "image/webp")).toBe("pecas/abc.webp");
+  it("fotoPath builds <id>.<ext> inside the bucket from the mime type", () => {
+    expect(fotoPath("abc", "image/jpeg")).toBe("abc.jpg");
+    expect(fotoPath("abc", "image/png")).toBe("abc.png");
+    expect(fotoPath("abc", "image/webp")).toBe("abc.webp");
   });
 });
