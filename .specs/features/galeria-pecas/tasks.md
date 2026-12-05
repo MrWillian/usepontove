@@ -242,8 +242,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Tests with the fake: newest first even when the fake returns rows unordered; each function's success and error path
-- [ ] Gate check passes: `npx vitest run`
+- [x] Tests with the fake: newest first even when the fake returns rows unordered; each function's success and error path
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
