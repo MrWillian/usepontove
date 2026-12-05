@@ -111,8 +111,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] `npm run build`, `npx tsc --noEmit`, `npm run lint` pass
-- [ ] Existing tests still pass (landing suite unchanged)
+- [x] `npm run build`, `npx tsc --noEmit`, `npm run lint` pass
+- [x] Existing tests still pass (landing suite unchanged)
 
 **Tests**: none
 **Gate**: build
@@ -813,7 +813,7 @@ Proof: run unit | ✓ PecaCard > renders markup in name and description as text
 ## Handoff
 
 **Settled mid-build:** 2026-12-04 - execution mode: user chose sub-agents ("Quero fazer com sub-agentes, me informe como seria essa execução"); batches B1-B4 above. Tasks not approved yet.
-**Dispatched:** none
+**Dispatched:** B1 (T1-T5, sonnet) at 8d7e8b1 - sent 2026-12-04
 **Walked:** none
 
 ---
