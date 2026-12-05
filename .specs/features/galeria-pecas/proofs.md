@@ -1,9 +1,9 @@
 # galeria-pecas proofs
 
-**HEAD**: f13cb35
+**HEAD**: acdf8e5
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 62 pass, 0 fail
+**Result**: 64 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 | C5 | `run unit / ✓ PecaCard > Quero essa peça opens WhatsApp with the piece name in a new tab` | pass |
 | C6 | `run unit / ✓ rules > whatsappHref encodes the message with the piece name` | pass |
 | C7 | `run unit / ✓ Gallery > shows Novas peças em breve. when empty` | pass |
-| C8 | `run unit / ✓ Gallery > shows the load error instead of cards` | pass |
+| C8 | `run unit / ✓ pecas page > shows the load error when Supabase fails` | pass |
 | C9 | `run unit / ✓ queries > getPecasPublic throws when Supabase fails` | pass |
 | C10 | `run unit / ✓ Header > Peças links to /pecas` | pass |
 | C11 | `run unit / ✓ Header > section links point to the home page sections` | pass |
@@ -65,6 +65,8 @@
 | C57 | `run e2e / ✓ [mobile] landing.spec.ts Ver peças is visible` | pass |
 | C58 | `run unit / ✓ Header > logo links to the home page` | pass |
 | C59 | `run e2e / ✓ [desktop] pecas.spec.ts logo opens the home page` | pass |
+| C60 | `walk - replace a photo and remove a piece in /admin, then list bucket pecas in the dashboard: the old files ar` | pass (Walked) |
+| C61 | `run unit / ✓ PecaForm > sends an expired session to /admin/login without uploading` | pass |
 | C53 | `run unit / ✓ PecaCard > renders markup in name and description as text` | pass |
 | Build | `npm run build` | pass |
 | Build | `npx tsc --noEmit` | pass |
@@ -75,39 +77,39 @@
 `Run e2e` - exit 0
 
 ```
-  ✓  24 [mobile] › e2e/landing.spec.ts:129:1 › at 860px nav hides and columns stack (470ms)
+  ✓  25 [mobile] › e2e/landing.spec.ts:161:3 › without JavaScript › renders fully without JavaScript (320ms)
   -  29 [mobile] › e2e/pecas.spec.ts:34:1 › Sobre opens the home page section
-  ✓  26 [mobile] › e2e/pecas.spec.ts:6:1 › shows one card per piece newest first (484ms)
-  ✓  19 [mobile] › e2e/landing.spec.ts:94:1 › logo scrolls to the top (1.9s)
-  ✓  28 [mobile] › e2e/pecas.spec.ts:22:1 › Quero essa peça opens WhatsApp with the piece name in a new tab (516ms)
-  ✓  31 [mobile] › e2e/pecas.spec.ts:49:1 › no horizontal scroll (474ms)
-  ✓  30 [mobile] › e2e/pecas.spec.ts:43:1 › logo opens the home page (582ms)
-  ✓  33 [mobile] › e2e/tokens.spec.ts:12:1 › root defines the six palette colours (396ms)
-  ✓  32 [mobile] › e2e/smoke.spec.ts:3:1 › opens / with HTTP 200 (538ms)
-  ✓  27 [mobile] › e2e/landing.spec.ts:115:1 › hero photo shows the featured piece (809ms)
-  ✓  34 [mobile] › e2e/tokens.spec.ts:26:1 › font fallbacks when web fonts fail (428ms)
-  ✓  20 [mobile] › e2e/landing.spec.ts:79:1 › nav links scroll to their sections (3.6s)
+  ✓  26 [mobile] › e2e/pecas.spec.ts:6:1 › shows one card per piece newest first (443ms)
+  ✓  28 [mobile] › e2e/pecas.spec.ts:22:1 › Quero essa peça opens WhatsApp with the piece name in a new tab (363ms)
+  ✓  20 [mobile] › e2e/landing.spec.ts:94:1 › logo scrolls to the top (1.8s)
+  ✓  30 [mobile] › e2e/pecas.spec.ts:43:1 › logo opens the home page (514ms)
+  ✓  31 [mobile] › e2e/pecas.spec.ts:49:1 › no horizontal scroll (504ms)
+  ✓  32 [mobile] › e2e/smoke.spec.ts:3:1 › opens / with HTTP 200 (425ms)
+  ✓  33 [mobile] › e2e/tokens.spec.ts:12:1 › root defines the six palette colours (451ms)
+  ✓  27 [mobile] › e2e/landing.spec.ts:115:1 › hero photo shows the featured piece (793ms)
+  ✓  34 [mobile] › e2e/tokens.spec.ts:26:1 › font fallbacks when web fonts fail (391ms)
+  ✓  19 [mobile] › e2e/landing.spec.ts:79:1 › nav links scroll to their sections (3.7s)
 
   1 skipped
-  33 passed (19.8s)
+  33 passed (19.7s)
 ```
 
 `Run unit` - exit 0
 
 ```
- ✓ src/lib/pecas/queries.test.ts > queries > getPecasPublic tags the cache entry pecas with hours of life 0ms
- ✓ src/lib/pecas/queries.test.ts > queries > getPecasPublic throws when Supabase fails 1ms
- ✓ src/app/layout.test.tsx > layout > metadata has the title and description from the reference > title is Ponto Vê Ateliê 1ms
- ✓ src/app/layout.test.tsx > layout > metadata has the title and description from the reference > description is the spec sentence 0ms
- ✓ src/app/layout.test.tsx > layout > sets html lang to pt-BR 0ms
- ✓ src/app/admin/layout.test.tsx > admin layout > metadata robots is noindex 2ms
-
- Test Files  23 passed (23)
-      Tests  133 passed (133)
-   Start at  12:28:18
-   Duration  3.73s (environment 63%, setup 17%, tests 15%, import 2%, transform 2%, worker 1%)
-
-Environment  jsdom was created 23 times · 20.98s total, 63% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+stderr | src/components/admin/PecaForm.test.tsx > PecaForm > removes the upload and rethrows when saving redirects to /admin/login
+An error occurred in the <PecaForm> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+stderr | src/components/admin/PecaForm.test.tsx > PecaForm > keeps the upload when saving redirects to /admin?ok=salva
+An error occurred in the <PecaForm> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
 ```
