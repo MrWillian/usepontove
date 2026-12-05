@@ -625,8 +625,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] `scripts/supabase-keepalive.test.ts` (node env, local HTTP server): 200 → exit 0 and the request carried the key; 500 → non-zero; unreachable URL → non-zero
-- [ ] Gate check passes: `npx vitest run`
+- [x] `scripts/supabase-keepalive.test.ts` (node env, local HTTP server): 200 → exit 0 and the request carried the key; 500 → non-zero; unreachable URL → non-zero
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
