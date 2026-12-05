@@ -89,12 +89,8 @@ describe("rules", () => {
   });
 
   it("whatsappHref encodes the message with the piece name", () => {
-    expect(whatsappHref("Bolsa Mar")).toBe(
-      "https://wa.me/5577998008300?text=" +
-        encodeURIComponent('Olá! Tenho interesse na peça "Bolsa Mar".'),
-    );
-    expect(whatsappHref("Bolsa Mar")).toBe(
-      "https://wa.me/5577998008300?text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20%22Bolsa%20Mar%22.",
+    expect(whatsappHref('Bolsa "Maré"')).toBe(
+      "https://wa.me/5577998008300?text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20%22Bolsa%20%22Mar%C3%A9%22%22.",
     );
   });
 
