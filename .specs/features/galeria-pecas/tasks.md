@@ -869,6 +869,9 @@ Proof: run unit | ✓ Header > logo links to the home page
 **C59** - From `/pecas` the logo opens the home page (GAL-40, AC 3)
 Proof: run e2e | ✓ [desktop] pecas.spec.ts logo opens the home page
 
+**C60** - On the real project, replacing a piece's photo and removing a piece delete the old file from bucket `pecas` (GAL-27, AC 3; GAL-31, AC 2)
+Proof: walk - replace a photo and remove a piece in /admin, then list bucket pecas in the dashboard: the old files are gone
+
 **C53** - Quotes, `<b>` and line breaks in a name or description show as text on the card and in the WhatsApp message (GAL-37, Edge 2)
 Proof: run unit | ✓ PecaCard > renders markup in name and description as text
 

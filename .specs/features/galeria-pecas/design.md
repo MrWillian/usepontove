@@ -90,7 +90,7 @@ Visitors never touch the session: `/pecas` reads with a cookie-less client insid
 
 - **Purpose**: The table, bucket and access rules, as code.
 - **Location**: `supabase/migrations/<timestamp>_pecas.sql`, `supabase/config.toml` (`enable_signup = false`)
-- **Interfaces**: table `pecas(id uuid pk default gen_random_uuid(), nome text check (char_length(nome) between 1 and 80), descricao text check (char_length(descricao) between 1 and 600), foto_path text not null, created_at timestamptz default now(), updated_at timestamptz default now())`; RLS: `select` to `anon, authenticated`; `insert/update/delete` to `authenticated`. Bucket `pecas`: `public = true`, `file_size_limit = 5242880`, `allowed_mime_types = {image/jpeg,image/png,image/webp}`; `storage.objects` insert/update/delete policies to `authenticated` with `bucket_id = 'pecas'`.
+- **Interfaces**: table `pecas(id uuid pk default gen_random_uuid(), nome text check (char_length(nome) between 1 and 80), descricao text check (char_length(descricao) between 1 and 600), foto_path text not null, created_at timestamptz default now(), updated_at timestamptz default now())`; RLS: `select` to `anon, authenticated`; `insert/update/delete` to `authenticated`. Bucket `pecas`: `public = true`, `file_size_limit = 5242880`, `allowed_mime_types = {image/jpeg,image/png,image/webp}`; `storage.objects` select/insert/update/delete policies to `authenticated` (select lives in `20261205000000_pecas_storage_select.sql`; Storage needs it to delete files) with `bucket_id = 'pecas'`.
 - **Dependencies**: Supabase CLI (`supabase` dev dependency)
 - **Reuses**: -
 

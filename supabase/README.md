@@ -40,3 +40,4 @@ Entrando como a artesã:
 - [ ] Arquivo de 5 MB + 1 byte é recusado
 - [ ] Arquivo que não é JPEG, PNG nem WebP (por exemplo GIF ou PDF) é recusado
 - [ ] A URL pública da foto abre sem sessão
+- [ ] Trocar a foto de uma peça e remover uma peça apagam o arquivo antigo do bucket
