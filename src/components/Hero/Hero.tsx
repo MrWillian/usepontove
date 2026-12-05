@@ -1,5 +1,6 @@
 import { WHATSAPP_URL } from "@/lib/contact";
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./Hero.module.css";
 
 export function Hero() {
@@ -44,6 +45,9 @@ export function Hero() {
             >
               Ver no Instagram
             </a>
+            <Link href="/pecas" className="btn btn-outline">
+              Ver peças
+            </Link>
           </div>
         </div>
         <div className={`photo ${styles.photo}`}>

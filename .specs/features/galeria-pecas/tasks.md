@@ -663,9 +663,9 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Hero unit test: "Ver peças" links to `/pecas`
-- [ ] e2e: at 390 and 1280 the button is visible; using it opens `/pecas`
-- [ ] Gate check passes: `npx vitest run && npx playwright test`
+- [x] Hero unit test: "Ver peças" links to `/pecas`
+- [x] e2e: at 390 and 1280 the button is visible; using it opens `/pecas`
+- [x] Gate check passes: `npx vitest run && npx playwright test`
 
 **Tests**: e2e
 **Gate**: full
