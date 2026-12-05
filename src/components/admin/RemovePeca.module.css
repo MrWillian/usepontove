@@ -1,0 +1,7 @@
+.trigger { font: inherit; font-size: 15px; color: var(--terracota); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.dialog { max-width: 420px; border: 1px solid var(--areia); border-radius: 16px; padding: 24px; color: var(--cafe); background: var(--creme); }
+.dialog::backdrop { background: rgb(0 0 0 / 0.4); }
+.error { margin-top: 12px; color: var(--terracota); font-size: 15px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.actions button { cursor: pointer; font: inherit; }
+.actions button:disabled { cursor: wait; opacity: 0.7; }

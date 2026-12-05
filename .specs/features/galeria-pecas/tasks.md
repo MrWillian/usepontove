@@ -527,8 +527,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Tests: question text; confirm calls the action with the id; cancel calls nothing and closes; error shown
-- [ ] Gate check passes: `npx vitest run`
+- [x] Tests: question text; confirm calls the action with the id; cancel calls nothing and closes; error shown
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
