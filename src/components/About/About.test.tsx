@@ -29,9 +29,10 @@ describe("About", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows the photo placeholder", () => {
+  it("shows the atelier photo", () => {
     render(<About />);
-    expect(screen.getByText(/Foto da artesã/)).toBeInTheDocument();
-    expect(screen.getByText(/ou do ateliê/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Ateliê Ponto Vê com peças de crochê expostas" }),
+    ).toBeInTheDocument();
   });
 });

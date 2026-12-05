@@ -32,9 +32,10 @@ describe("Hero", () => {
     expect(link).toHaveAttribute("rel", "noopener");
   });
 
-  it("shows the photo placeholder", () => {
+  it("shows the featured piece photo", () => {
     render(<Hero />);
-    expect(screen.getByText(/Foto de destaque/)).toBeInTheDocument();
-    expect(screen.getByText(/de uma peça/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: /Peça de crochê creme/ }),
+    ).toBeInTheDocument();
   });
 });
