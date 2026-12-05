@@ -1,3 +1,4 @@
+import Image from "next/image";
 import styles from "./Hero.module.css";
 
 export function Hero() {
@@ -44,10 +45,15 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div className="photo">
-          Foto de destaque
-          <br />
-          de uma peça
+        <div className={`photo ${styles.photo}`}>
+          <Image
+            src="/images/destaque-peca.jpg"
+            alt="Peça de crochê creme com aplicações prateadas, exposta em manequim"
+            fill
+            sizes="(max-width: 860px) 100vw, 45vw"
+            priority
+            className={styles.image}
+          />
         </div>
       </div>
     </section>

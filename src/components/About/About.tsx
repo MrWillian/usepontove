@@ -1,13 +1,18 @@
+import Image from "next/image";
 import styles from "./About.module.css";
 
 export function About() {
   return (
     <section className={styles.about} id="sobre">
       <div className={`container ${styles.grid}`}>
-        <div className="photo">
-          Foto da artesã
-          <br />
-          ou do ateliê
+        <div className={`photo ${styles.photo}`}>
+          <Image
+            src="/images/sobre-atelie.jpg"
+            alt="Ateliê Ponto Vê com peças de crochê expostas"
+            fill
+            sizes="(max-width: 860px) 100vw, 45vw"
+            className={styles.image}
+          />
         </div>
         <div>
           <p className="eyebrow">Sobre o ateliê</p>

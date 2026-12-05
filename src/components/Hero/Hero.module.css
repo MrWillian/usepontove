@@ -4,7 +4,9 @@
 .hero h1 em { font-style: italic; color: var(--mocha); }
 .hero :global(.lead) { margin-bottom: 36px; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }
-.hero :global(.photo) { aspect-ratio: 4 / 5; }
+.hero :global(.photo) { aspect-ratio: 9 / 16; }
+.photo { background: var(--linho); padding: 0; position: relative; overflow: hidden; display: block; }
+.image { object-fit: cover; }
 
 @media (max-width: 860px) {
   .hero { padding: 56px 0 72px; }
