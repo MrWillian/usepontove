@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { Header } from "./Header";
 
 describe("Header", () => {
-  it("logo links to # with aria-label Ponto Vê Ateliê, início", () => {
+  it("logo links to the home page", () => {
     render(<Header />);
     const logo = screen.getByRole("link", { name: "Ponto Vê Ateliê, início" });
-    expect(logo).toHaveAttribute("href", "#");
+    expect(logo).toHaveAttribute("href", "/");
     expect(logo).toHaveTextContent("Ponto Vê");
     expect(logo).toHaveTextContent("Ateliê");
   });

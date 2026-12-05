@@ -40,6 +40,12 @@ test("Sobre opens the home page section", async ({ page }, testInfo) => {
   await expect(page.locator("#sobre")).toBeInViewport();
 });
 
+test("logo opens the home page", async ({ page }) => {
+  await page.goto("/pecas");
+  await page.getByRole("link", { name: "Ponto Vê Ateliê, início" }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
 test("no horizontal scroll", async ({ page }) => {
   await page.goto("/pecas");
   await expect(page.locator("article")).toHaveCount(3);

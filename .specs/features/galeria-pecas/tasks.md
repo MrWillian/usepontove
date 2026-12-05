@@ -683,9 +683,9 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Header unit test: logo links to `/`
-- [ ] e2e: from `/pecas` the logo opens `/`
-- [ ] Gate check passes: `npm run build && npx tsc --noEmit && npm run lint && npx vitest run && npx playwright test`
+- [x] Header unit test: logo links to `/`
+- [x] e2e: from `/pecas` the logo opens `/`
+- [x] Gate check passes: `npm run build && npx tsc --noEmit && npm run lint && npx vitest run && npx playwright test`
 
 **Tests**: e2e
 **Gate**: full

@@ -5,10 +5,10 @@ export function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.nav}`}>
-        <a href="#" className={styles.logo} aria-label="Ponto Vê Ateliê, início">
+        <Link href="/" className={styles.logo} aria-label="Ponto Vê Ateliê, início">
           <span className={styles.logoName}>Ponto Vê</span>
           <span className={styles.logoSub}>Ateliê</span>
-        </a>
+        </Link>
         <nav className={styles.navLinks}>
           <Link href="/#sobre">Sobre</Link>
           <Link href="/#como-funciona">Como funciona</Link>
