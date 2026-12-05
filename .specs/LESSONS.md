@@ -44,6 +44,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: 05a8569 (src/app/globals.css)
 - last seen: 2026-12-05T19:54:35Z
 
+### L-006 - Call io() inside createClient before createServerClient: the auth client reads Date.now() in its constructor, so an io() after creating it is too late.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `src/lib/supabase/server.ts` · harmful: 0
+- features: galeria-pecas
+- evidence: 9fb2ad2 (src/lib/supabase/server.ts)
+- last seen: 2026-12-05T21:26:30Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

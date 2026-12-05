@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 6,
+  "next_id": 7,
   "lessons": [
     {
       "id": "L-001",
@@ -94,6 +94,24 @@
       ],
       "created": "2026-12-05T19:54:35Z",
       "last_seen": "2026-12-05T19:54:35Z"
+    },
+    {
+      "id": "L-006",
+      "key": "gate_fail::call io inside createclient before createserverclient the auth client reads date now in its constructor so an io after creating it is too late",
+      "text": "Call io() inside createClient before createServerClient: the auth client reads Date.now() in its constructor, so an io() after creating it is too late.",
+      "signal": "gate_fail",
+      "scope": "src/lib/supabase/server.ts",
+      "status": "candidate",
+      "features": [
+        "galeria-pecas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "9fb2ad2 (src/lib/supabase/server.ts)"
+      ],
+      "created": "2026-12-05T21:26:30Z",
+      "last_seen": "2026-12-05T21:26:30Z"
     }
   ]
 }
