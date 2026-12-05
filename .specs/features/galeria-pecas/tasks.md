@@ -813,7 +813,7 @@ Proof: run unit | ✓ PecaCard > renders markup in name and description as text
 ## Handoff
 
 **Settled mid-build:** 2026-12-04 - execution mode: user chose sub-agents ("Quero fazer com sub-agentes, me informe como seria essa execução"); batches B1-B4 above. Tasks not approved yet.
-**Dispatched:** B1 (T1-T5, sonnet) at 8d7e8b1 - sent 2026-12-04
+**Dispatched:** B1 (T1-T5, sonnet) at 8d7e8b1 - sent 2026-12-04, returned 2026-12-04 at b29cf91 (46 vitest pass)
 **Walked:** none
 
 ---

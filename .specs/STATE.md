@@ -35,3 +35,13 @@
 - **Status**: active
 
 ## Handoff
+
+- **Feature**: galeria-pecas (`.specs/features/galeria-pecas/`)
+- **Phase / Task**: Phase 1 done (B1); paused before B2 - user: "pause a execução após finalizar o B1, amanhã continuarei"
+- **Completed**: T1 a7a1b2c, T2 80c74c9, T3 c88132d, T4 bd3b615, T5 b29cf91 (vitest 46 pass)
+- **In-progress** (file:line): none
+- **Next step**: get the user's answers to the open points below, then dispatch B2 (T6-T11, sonnet) per AD-004
+- **Blockers**: (1) `e2e/landing.spec.ts:44` "visible text equals the reference HTML" fails on desktop and mobile, as reported by B1: commit 39de5ee replaced the hero placeholder "Foto de destaque de uma peça" with a real photo, so the build gate's Playwright step is red - needs the user's call on updating the landing reference/test. (2) Length-limit messages not in the spec; B1 used "Use no máximo 80 caracteres." / "Use no máximo 600 caracteres." - confirm with the user.
+- **Notes for B2**: Supabase CLI 3 made `supabase/config.jsonc` (not `config.toml`), `enable_signup: false` set there; `fotoPath` returns `pecas/<id>.<ext>` inside bucket `pecas` - drop the `pecas/` prefix when writing the repo (T8); fake is `createFakeSupabase()` → `{ client, state, fail }` in `src/test/fakeSupabase.ts`.
+- **Uncommitted files**: none
+- **Branch**: MrWillian/ropefish
