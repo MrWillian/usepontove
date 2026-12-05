@@ -41,6 +41,8 @@ The site shows the studio but none of its pieces. Pieces are shown today only th
 | Order | Newest first, on `/pecas` and `/admin` | No manual ordering requested; newest work leads | y - user approved the spec with this default |
 | Text limits | Name 1-80 characters, description 1-600 characters, both trimmed | Fits a card; prevents empty or runaway text | y - user approved the spec with this default |
 | Over-limit messages | "Use no máximo 80 caracteres." (Nome), "Use no máximo 600 caracteres." (Descrição) | 2026-12-05: asked; user chose "\"Use no máximo 80/600 caracteres.\" (Recomendado)" | y |
+| Gallery entry on mobile | "Ver peças" button in the landing hero, every width (GAL-38, 39) | Header links are hidden at 860px and below; asked 2026-12-05, user chose "Botão na hero" (AD-005) | y |
+| Logo target | Logo links to `/` on every page (GAL-40) | Asked 2026-12-05; user chose "Sim, logo leva à home (Recomendado)" | y |
 | Photo limits | JPEG, PNG or WebP, up to 5 MB; on a phone the picker offers the camera | Phone photos fit under 5 MB; the gallery stays light | y - user approved the spec with this default |
 | UI texts | The pt-BR texts quoted in the criteria below | No capture exists; written in the landing's tone | y - user approved the spec with this default |
 | Freshness of `/pecas` | A change shows on the next load of `/pecas` (the page is revalidated when a piece is saved or removed) | The artisan checks her change right away | y - user approved the spec with this default |
@@ -168,6 +170,22 @@ The site shows the studio but none of its pieces. Pieces are shown today only th
 
 ---
 
+### P1: Visitor reaches the gallery from any screen ⭐ MVP
+
+**User Story**: As a visitor on a phone or computer, I want a visible way into the gallery and back home so that I can browse the pieces from the landing page.
+
+**Why P1**: On phones the header links are hidden (landing reference), so without it `/pecas` is unreachable there. Added 2026-12-05 (AD-005).
+
+**Acceptance Criteria**:
+
+1. WHEN a visitor uses "Ver peças" in the home page hero THEN the system SHALL open `/pecas` <!-- GAL-38 -->
+2. WHILE the window is 390px or 1280px wide the system SHALL show "Ver peças" in the home page hero <!-- GAL-39 -->
+3. WHEN a visitor uses the logo on `/pecas` or `/admin` THEN the system SHALL open the home page `/` <!-- GAL-40 -->
+
+**Independent Test**: At 390px open `/`, use "Ver peças" → `/pecas`; use the logo → `/`.
+
+---
+
 ## Edge Cases
 
 - IF the session expires while the artisan fills the form THEN the system SHALL redirect to `/admin/login` on "Salvar" and store nothing <!-- GAL-36 -->
@@ -218,8 +236,11 @@ Implicit-requirement sweep: input bounds → GAL-18..21; failure states → GAL-
 | GAL-35 | P2: Project stays awake | Design | Pending |
 | GAL-36 | Edge cases | Design | Pending |
 | GAL-37 | Edge cases | Design | Pending |
+| GAL-38 | P1: Visitor reaches the gallery | Tasks | Pending |
+| GAL-39 | P1: Visitor reaches the gallery | Tasks | Pending |
+| GAL-40 | P1: Visitor reaches the gallery | Tasks | Pending |
 
-**Coverage:** 37 total, 0 mapped to tasks, 37 unmapped ⚠️ (Tasks not written yet)
+**Coverage:** 40 total, 0 mapped to tasks, 37 unmapped ⚠️ (Tasks not written yet)
 
 ---
 

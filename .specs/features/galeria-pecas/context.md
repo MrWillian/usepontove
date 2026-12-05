@@ -66,3 +66,10 @@ Sources: firebase pricing summaries (dev.to/androve2k, ployz.dev, omidsaffari.co
 ## Deferred Ideas
 
 - Price, stock and sales: belong to the future catalogue/shop feature.
+
+---
+
+## Mid-build decisions (2026-12-05)
+
+- **Reaching `/pecas` on mobile**: the landing hides the header links at 860px and below, so "Peças" was unreachable on phones. Asked; user chose "Botão na hero": a "Ver peças" button in the landing hero, next to the WhatsApp and Instagram buttons, at every width. Departure from the landing reference - to be recorded as AD-005 and added to the spec and tasks after B4 returns (B4 is editing tasks.md).
+- **Logo target**: asked whether the logo should lead home; user chose "Sim, logo leva à home (Recomendado)": the logo links to `/` on every page (on the home page it still lands at the top).

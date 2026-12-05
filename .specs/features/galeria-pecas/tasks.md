@@ -82,6 +82,12 @@ T19 → T20 → T21 → T22 → T23 → T24 → T25 → T26 → T27
 T27 → T28 → T29
 ```
 
+### Phase 7: Navigation to the gallery (added 2026-12-05, AD-005)
+
+```
+T29 → T30 → T31
+```
+
 ### Batches (sub-agents)
 
 Model per batch follows AD-004 (user delegated: "defina uma orquestração de agentes que garanta um bom resultado e uma economia de tokens").
@@ -92,7 +98,7 @@ Model per batch follows AD-004 (user delegated: "defina uma orquestração de ag
 | B2 | 2 Data access and session | T6-T11 (6) | sonnet | Next 16 `proxy.ts`, `'use cache'` and session refresh; the worker gets the doc paths |
 | B3 | 3 Public gallery + 4 Admin sign-in | T12-T19 (8) | haiku | Presentational components, header, fake HTTP server, login form: settled patterns |
 | B4 | 5 Admin pieces | T20-T27 (8) | opus | Upload with rollback, session checks in actions, photo cleanup: the riskiest logic |
-| B5 | 6 Keep-alive | T28-T29 (2) | haiku | A curl script and a YAML file; kept apart from B4 so it runs on the cheap tier |
+| B5 | 6 Keep-alive + 7 Navigation | T28-T31 (4) | haiku | A curl script, a YAML file, a hero button and a logo href |
 
 Verifier: opus, after B5.
 Escalation: a task whose gate fails twice on a worker, or that the worker reports blocked, is re-sent with the rest of its batch one tier up (haiku → sonnet → opus).
@@ -647,6 +653,46 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 ---
 
+### T30: Add "Ver peças" to the hero
+
+**What**: A third hero button "Ver peças" (`next/link` → `/pecas`, `btn btn-outline` style) after "Ver no Instagram", visible at every width; extend the landing text-parity test's explicit additions with "Ver peças" (AD-005).
+**Where**: `src/components/Hero/Hero.tsx`
+**Depends on**: T29
+**Reuses**: `.btn` styles in `src/app/globals.css`, `e2e/landing.spec.ts`
+**Requirement**: GAL-38, GAL-39
+
+**Done when**:
+
+- [ ] Hero unit test: "Ver peças" links to `/pecas`
+- [ ] e2e: at 390 and 1280 the button is visible; using it opens `/pecas`
+- [ ] Gate check passes: `npx vitest run && npx playwright test`
+
+**Tests**: e2e
+**Gate**: full
+**Commit**: `feat(landing): add Ver peças to the hero`
+
+---
+
+### T31: Link the logo to the home page
+
+**What**: The header logo links to `/` (`next/link`); the Header test expects `/`; the landing e2e "logo scrolls to the top" keeps passing on `/`.
+**Where**: `src/components/Header/Header.tsx`
+**Depends on**: T30
+**Reuses**: `Header.test.tsx`, `e2e/pecas.spec.ts`
+**Requirement**: GAL-40
+
+**Done when**:
+
+- [ ] Header unit test: logo links to `/`
+- [ ] e2e: from `/pecas` the logo opens `/`
+- [ ] Gate check passes: `npm run build && npx tsc --noEmit && npm run lint && npx vitest run && npx playwright test`
+
+**Tests**: e2e
+**Gate**: full
+**Commit**: `feat(pecas): link the logo to the home page`
+
+---
+
 ## Checks
 
 **C1** - `/pecas` shows one card per piece, newest first, with photo, name and description (GAL-01, AC 1)
@@ -805,6 +851,24 @@ Proof: run unit | ✓ keepalive script > fails on an error answer or an unreacha
 **C52** - An expired session on "Salvar" redirects to `/admin/login` and stores nothing (GAL-36, Edge 1)
 Proof: run unit | ✓ actions > savePeca with an expired session redirects to /admin/login
 
+**C54** - "Ver peças" in the hero links to `/pecas` (GAL-38, AC 1)
+Proof: run unit | ✓ Hero > Ver peças links to /pecas
+
+**C55** - Using "Ver peças" on `/` at 390px opens `/pecas` (GAL-38, AC 1)
+Proof: run e2e | ✓ [mobile] landing.spec.ts Ver peças opens the gallery
+
+**C56** - "Ver peças" is visible at 1280px (GAL-39, AC 2)
+Proof: run e2e | ✓ [desktop] landing.spec.ts Ver peças is visible
+
+**C57** - "Ver peças" is visible at 390px (GAL-39, AC 2)
+Proof: run e2e | ✓ [mobile] landing.spec.ts Ver peças is visible
+
+**C58** - The logo links to `/` (GAL-40, AC 3)
+Proof: run unit | ✓ Header > logo links to the home page
+
+**C59** - From `/pecas` the logo opens the home page (GAL-40, AC 3)
+Proof: run e2e | ✓ [desktop] pecas.spec.ts logo opens the home page
+
 **C53** - Quotes, `<b>` and line breaks in a name or description show as text on the card and in the WhatsApp message (GAL-37, Edge 2)
 Proof: run unit | ✓ PecaCard > renders markup in name and description as text
 
@@ -821,7 +885,7 @@ Proof: run unit | ✓ PecaCard > renders markup in name and description as text
 ## Phase Execution Map
 
 ```
-Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5 → Phase 6
+Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5 → Phase 6 → Phase 7
 
 Phase 1:  T1 → T2 → T3 → T4 → T5
 Phase 2:  T6 → T7 → T8 → T9 → T10 → T11
@@ -829,4 +893,5 @@ Phase 3:  T12 → T13 → T14 → T15 → T16
 Phase 4:  T17 → T18 → T19
 Phase 5:  T20 → T21 → T22 → T23 → T24 → T25 → T26 → T27
 Phase 6:  T28 → T29
+Phase 7:  T30 → T31
 ```

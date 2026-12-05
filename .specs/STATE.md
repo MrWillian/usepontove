@@ -34,6 +34,14 @@
 - **Date**: 2026-12-04
 - **Status**: active
 
+### AD-005 (active)
+- **Decision**: The landing departs from its reference in two places: the hero gets a third button "Ver peças" → `/pecas`, visible at every width, and the logo links to `/` instead of `#`. The header also gains "Peças" (GAL-06).
+- **Reason**: The reference hides the header links at 860px and below, so the gallery was unreachable on phones. Asked "No celular ... o visitante não consegue chegar em /pecas pelo site. O que fazemos?"; agent recommended keeping "Peças" visible in the header; user chose: "Botão na hero". Asked "Mudo o logo para \"/\"?"; user chose: "Sim, logo leva à home (Recomendado)".
+- **Trade-off**: The hero no longer matches `captures/reference.html` exactly; the landing text-parity test lists the added labels.
+- **Scope**: landing-page and galeria-pecas.
+- **Date**: 2026-12-05
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: galeria-pecas (`.specs/features/galeria-pecas/`)

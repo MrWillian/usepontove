@@ -105,7 +105,11 @@ Remaining dimensions N/A for this scope: no input, persistence, auth, concurrenc
 
 ## Differences from the source
 
-None - the product follows the reference HTML with no departures.
+| Source shows | Product shows | Confirmed |
+| ------------ | ------------- | --------- |
+| Header nav "Sobre · Como funciona · Contato" | Adds "Peças" → `/pecas`; section links become `/#sobre`, `/#como-funciona`, `/#contato` | y - AD-005 |
+| Hero buttons "Fale no WhatsApp", "Ver no Instagram" | Adds "Ver peças" → `/pecas`, visible at every width | y - AD-005 |
+| Logo `href="#"` | Logo links to `/` | y - AD-005 |
 
 ## Sources
 
