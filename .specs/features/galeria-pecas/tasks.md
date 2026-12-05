@@ -432,8 +432,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Test asserts the robots metadata
-- [ ] Gate check passes: `npx vitest run`
+- [x] Test asserts the robots metadata
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
