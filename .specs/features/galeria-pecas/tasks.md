@@ -394,8 +394,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] `e2e/pecas.spec.ts`: cards in order with photos; "Quero essa peça" href; "Sobre" goes to `/#sobre`; no horizontal scroll at 1280 and 390
-- [ ] Gate check passes: `npx vitest run && npx playwright test`
+- [x] `e2e/pecas.spec.ts`: cards in order with photos; "Quero essa peça" href; "Sobre" goes to `/#sobre`; no horizontal scroll at 1280 and 390
+- [x] Gate check passes: `npx vitest run && npx playwright test`
 
 **Tests**: e2e
 **Gate**: full
