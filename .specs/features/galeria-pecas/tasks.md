@@ -375,8 +375,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] The landing e2e suite passes with the new config
-- [ ] Gate check passes: `npx vitest run && npx playwright test`
+- [x] The landing e2e suite passes with the new config
+- [x] Gate check passes: `npx vitest run && npx playwright test`
 
 **Tests**: e2e
 **Gate**: full
