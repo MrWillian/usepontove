@@ -1,3 +1,4 @@
+import { WHATSAPP_URL } from "@/lib/contact";
 import Image from "next/image";
 import styles from "./Hero.module.css";
 
@@ -17,7 +18,7 @@ export function Hero() {
           <div className={styles.actions}>
             <a
               className="btn btn-primary"
-              href="https://wa.me/5577998008300"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener"
             >

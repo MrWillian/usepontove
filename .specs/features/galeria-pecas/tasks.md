@@ -187,8 +187,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Existing Hero and Contact tests pass unchanged
-- [ ] Gate check passes: `npx vitest run`
+- [x] Existing Hero and Contact tests pass unchanged
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick

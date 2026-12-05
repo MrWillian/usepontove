@@ -1,3 +1,5 @@
+import { WHATSAPP_URL } from "@/lib/contact";
+
 export const NOME_MAX = 80;
 export const DESCRICAO_MAX = 600;
 export const FOTO_MAX_BYTES = 5 * 1024 * 1024;
@@ -47,7 +49,7 @@ export function validatePeca(
 
 export function whatsappHref(nome: string): string {
   const message = `Olá! Tenho interesse na peça "${nome}".`;
-  return `https://wa.me/5577998008300?text=${encodeURIComponent(message)}`;
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
 }
 
 export function sortNewestFirst<T extends { createdAt: string }>(

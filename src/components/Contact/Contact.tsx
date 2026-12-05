@@ -1,3 +1,4 @@
+import { WHATSAPP_URL } from "@/lib/contact";
 import styles from "./Contact.module.css";
 
 export function Contact() {
@@ -13,7 +14,7 @@ export function Contact() {
           </p>
           <a
             className="btn btn-primary"
-            href="https://wa.me/5577998008300"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener"
           >
@@ -23,7 +24,7 @@ export function Contact() {
         <ul className={styles.list}>
           <li>
             <a
-              href="https://wa.me/5577998008300"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener"
             >
