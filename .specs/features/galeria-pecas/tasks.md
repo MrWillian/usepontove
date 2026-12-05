@@ -717,7 +717,7 @@ Proof: run unit | ✓ rules > whatsappHref encodes the message with the piece na
 Proof: run unit | ✓ Gallery > shows Novas peças em breve. when empty
 
 **C8** - When Supabase fails, the gallery shows "Não foi possível carregar as peças agora. Tente novamente mais tarde." and no cards (GAL-05, AC 5)
-Proof: run unit | ✓ Gallery > shows the load error instead of cards
+Proof: run unit | ✓ pecas page > shows the load error when Supabase fails
 
 **C9** - A failed public read throws instead of returning an empty list (GAL-05, AC 5)
 Proof: run unit | ✓ queries > getPecasPublic throws when Supabase fails
