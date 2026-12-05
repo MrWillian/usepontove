@@ -1,0 +1,5 @@
+.form { display: flex; flex-direction: column; gap: 20px; max-width: 380px; }
+.field { display: flex; flex-direction: column; gap: 6px; color: var(--mocha); font-size: 15px; }
+.field input { font: inherit; color: var(--cafe); background: var(--creme); border: 1px solid var(--areia); border-radius: 12px; padding: 12px 14px; }
+.error { color: var(--terracota); font-size: 15px; }
+.form button { align-self: flex-start; cursor: pointer; border: 0; font: inherit; }

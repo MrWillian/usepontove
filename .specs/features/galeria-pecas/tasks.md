@@ -451,8 +451,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Tests: fields and button render; an action returning the error shows "E-mail ou senha incorretos."
-- [ ] Gate check passes: `npx vitest run`
+- [x] Tests: fields and button render; an action returning the error shows "E-mail ou senha incorretos."
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
