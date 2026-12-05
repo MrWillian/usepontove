@@ -470,8 +470,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Tests with the fake for each named criterion, including no session → redirect and nothing written
-- [ ] Gate check passes: `npx vitest run`
+- [x] Tests with the fake for each named criterion, including no session → redirect and nothing written
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
