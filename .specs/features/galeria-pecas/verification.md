@@ -32,7 +32,7 @@ On the real project the photo files are never deleted: the storage policies have
 | C20 | `actions.test.ts` `signOut ends the session and redirects to /admin/login` | yes |
 | C21 | `actions.test.ts` `savePeca without a session writes nothing` | yes - rows in the fake unchanged |
 | C22 | `actions.test.ts` `removePeca without a session removes nothing` | yes - rows and file unchanged |
-| C23 | walk - anonymous insert and upload refused on the real project | not walked - needs the real project; `proofs.md` labels it "pass (Walked)" (F6) |
+| C23 | walk - anonymous insert and upload refused on the real project | yes - walked 2026-12-05: insert 401 `42501` row-level security, upload 403 AccessDenied, table and bucket empty after (9fdd2db) |
 | C24 | `layout.test.tsx` `metadata robots is noindex` | yes |
 | C25 | `AdminList.test.tsx` `lists each piece with photo, name, Editar and Remover` | yes |
 | C26 | `AdminList.test.tsx` `shows Nenhuma peça cadastrada ainda. when empty` | yes |
@@ -46,7 +46,7 @@ On the real project the photo files are never deleted: the storage policies have
 | C34 | `PecaForm.test.tsx` `removes the uploaded photo and keeps the form when saving fails` | yes - the bucket fake is empty afterwards |
 | C35 | `PecaForm.test.tsx` `disables Salvar and shows Salvando… while saving` | yes |
 | C36 | `actions.test.ts` `savePeca and removePeca refresh the pecas cache tag` | yes - a spy call; GAL-24 itself rests on C37 |
-| C37 | walk - a saved piece shows first on the next `/pecas` load | not walked - needs the real project; `proofs.md` labels it "pass (Walked)" (F6) |
+| C37 | walk - a saved piece shows first on the next `/pecas` load | yes - walked 2026-12-05 by the user on the real project (9fdd2db) |
 | C38 | `PecaForm.test.tsx` `edit mode shows the current name, description and photo` | yes |
 | C39 | `actions.test.ts` `savePeca updates the piece and redirects to /admin?ok=atualizada` | yes - the message is in `AdminList.test.tsx` `shows Peça atualizada. after an edit` |
 | C40 | `actions.test.ts` `savePeca with a new photo deletes the old photo` | partly - holds on the fake; the fake's `remove` ignores RLS, and the real bucket keeps the old file (F1) |
@@ -69,7 +69,7 @@ On the real project the photo files are never deleted: the storage policies have
 | C57 | `e2e/landing.spec.ts` `Ver peças is visible` (mobile) | yes |
 | C58 | `Header.test.tsx` `logo links to the home page` | yes |
 | C59 | `e2e/pecas.spec.ts` `logo opens the home page` | yes |
-| C60 | walk - replace a photo and remove a piece on the real project, then list bucket `pecas` | not walked - needs the real project (F6); added by the fix pass for F1, judged by the orchestrator, no second Verifier |
+| C60 | walk - replace a photo and remove a piece on the real project, then list bucket `pecas` | yes - walked 2026-12-05: after replace and remove, bucket `pecas` and table `pecas` list `[]` (9fdd2db) |
 | C61 | `PecaForm.test.tsx` `sends an expired session to /admin/login without uploading` | partly - asserts no upload, no save and an empty bucket; the `/admin/login` target lives in `BrowserPecaForm.tsx` (`router.push("/admin/login")`), wiring the matrix leaves to the build gate; added by the fix pass for F2, judged by the orchestrator |
 
 ## Findings
@@ -81,7 +81,7 @@ On the real project the photo files are never deleted: the storage policies have
 | F3 (Low) - C6 asserts less than it claims | `rules.test.ts:92` uses `Bolsa Mar`: no accent and no quote in the name | use a name like `Bolsa "Maré"` and assert the exact href | 8f0c744 - C6 now uses `Bolsa "Maré"` with the exact href |
 | F4 (Medium) - GAL-05's page path is untested, and a Supabase that never answers leaves `/pecas` blank | `src/app/pecas/page.tsx:20-23` catch has no test (C8 renders `<Gallery error />`; `FAKE_SUPABASE_FAIL` in `e2e/fake-supabase.mjs` is unused). `src/lib/supabase/public.ts:5` sets no fetch timeout, so a hung Supabase streams nothing (fallback `null`) for minutes instead of the message | pass a `fetch` with `AbortSignal.timeout(...)` to `publicClient`; add an e2e or unit test that drives the failing read through the page and asserts the message | 96f39a7 - C8 (`pecas page > shows the load error when Supabase fails`); 8 s fetch timeout in `publicClient` |
 | F5 (Low) - Any read error on the edit page becomes a 404 | `src/app/admin/pecas/[id]/editar/page.tsx:20` calls `notFound()` for every `PecasError`, including an outage or network error; the artisan sees "page not found" for a piece that exists | carry the PostgREST code on `PecasError`; call `notFound()` only for "no row" (`PGRST116`, bad uuid `22P02`) and rethrow the rest | 57e6f1a - repo tests carry the PostgREST code; edit page 404s only on PGRST116/22P02 |
-| F6 (Medium) - C23 and C37 are reported as passing but were not walked | `proofs.md:32,46` say "pass (Walked)"; `tasks.md:881` says "none yet ... they are NOT walked". GAL-13 at the database and GAL-24 end to end are unproven | after the user's go-ahead, apply the migration, walk C23 and C37 (and F1's new check) on the real project and record the `**Walked:**` line | |
+| F6 (Medium) - C23 and C37 are reported as passing but were not walked | `proofs.md:32,46` say "pass (Walked)"; `tasks.md:881` says "none yet ... they are NOT walked". GAL-13 at the database and GAL-24 end to end are unproven | after the user's go-ahead, apply the migration, walk C23 and C37 (and F1's new check) on the real project and record the `**Walked:**` line | 9fdd2db - migrations applied by the user, C23/C37/C60 walked on the real project and recorded on the `**Walked:**` line |
 
 ## Rulings on the items named in the dispatch
 
