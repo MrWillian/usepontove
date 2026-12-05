@@ -168,8 +168,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] One test per criterion and per branch (empty after trim, 80/81 and 600/601 characters, 5 MB exact and 5 MB + 1 byte, each allowed and a refused type, quotes and line breaks in the name)
-- [ ] Gate check passes: `npx vitest run`
+- [x] One test per criterion and per branch (empty after trim, 80/81 and 600/601 characters, 5 MB exact and 5 MB + 1 byte, each allowed and a refused type, quotes and line breaks in the name)
+- [x] Gate check passes: `npx vitest run`
 
 **Tests**: unit
 **Gate**: quick
