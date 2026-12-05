@@ -10,7 +10,7 @@ const { redirect, createClient, updateTag } = vi.hoisted(() => ({
   updateTag: vi.fn(),
 }));
 vi.mock("next/navigation", () => ({ redirect }));
-vi.mock("next/cache", () => ({ updateTag }));
+vi.mock("next/cache", () => ({ updateTag, io: async () => {} }));
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
 
 import { removePeca, savePeca, signIn, signOut } from "./actions";
