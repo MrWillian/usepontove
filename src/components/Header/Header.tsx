@@ -9,9 +9,10 @@ export function Header() {
           <span className={styles.logoSub}>Ateliê</span>
         </a>
         <nav className={styles.navLinks}>
-          <a href="#sobre">Sobre</a>
-          <a href="#como-funciona">Como funciona</a>
-          <a href="#contato">Contato</a>
+          <a href="/#sobre">Sobre</a>
+          <a href="/#como-funciona">Como funciona</a>
+          <a href="/#contato">Contato</a>
+          <a href="/pecas">Peças</a>
         </nav>
       </div>
     </header>

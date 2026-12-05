@@ -11,27 +11,47 @@ describe("Header", () => {
     expect(logo).toHaveTextContent("Ateliê");
   });
 
-  it("Sobre links to #sobre", () => {
+  it("Sobre links to /#sobre", () => {
     render(<Header />);
     expect(screen.getByRole("link", { name: "Sobre" })).toHaveAttribute(
       "href",
-      "#sobre",
+      "/#sobre",
     );
   });
 
-  it("Como funciona links to #como-funciona", () => {
+  it("Como funciona links to /#como-funciona", () => {
     render(<Header />);
     expect(screen.getByRole("link", { name: "Como funciona" })).toHaveAttribute(
       "href",
-      "#como-funciona",
+      "/#como-funciona",
     );
   });
 
-  it("Contato links to #contato", () => {
+  it("Contato links to /#contato", () => {
     render(<Header />);
     expect(screen.getByRole("link", { name: "Contato" })).toHaveAttribute(
       "href",
-      "#contato",
+      "/#contato",
+    );
+  });
+
+  it("section links point to the home page sections", () => {
+    render(<Header />);
+    const nav = screen.getByRole("navigation");
+    expect(nav.querySelectorAll("a")).toHaveLength(4);
+    expect(screen.getByRole("link", { name: "Sobre" })).toHaveAttribute("href", "/#sobre");
+    expect(screen.getByRole("link", { name: "Como funciona" })).toHaveAttribute(
+      "href",
+      "/#como-funciona",
+    );
+    expect(screen.getByRole("link", { name: "Contato" })).toHaveAttribute("href", "/#contato");
+  });
+
+  it("Peças links to /pecas", () => {
+    render(<Header />);
+    expect(screen.getByRole("link", { name: "Peças" })).toHaveAttribute(
+      "href",
+      "/pecas",
     );
   });
 });

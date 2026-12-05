@@ -18,12 +18,18 @@ const REPLACED_PLACEHOLDERS = [
   "FOTO DA ARTESÃ OU DO ATELIÊ",
 ];
 
+// GAL-06 added a "Peças" link after "Contato" in the header menu; the
+// reference was captured before it, so the expected nav text gets it here.
+const NAV_TEXT = "Sobre Como funciona Contato";
+const NAV_TEXT_WITH_PECAS = "Sobre Como funciona Contato Peças";
+
 async function referenceBodyText(page: Page) {
   await page.setContent(readFileSync(REFERENCE, "utf8"));
   let text = normalize(await page.locator("body").innerText());
   for (const label of REPLACED_PLACEHOLDERS) {
     text = normalize(text.replace(label, ""));
   }
+  text = normalize(text.replace(NAV_TEXT, NAV_TEXT_WITH_PECAS));
   return text;
 }
 

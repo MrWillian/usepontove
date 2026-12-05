@@ -356,8 +356,8 @@ Escalation: a task whose gate fails twice on a worker, or that the worker report
 
 **Done when**:
 
-- [ ] Header tests assert the four hrefs
-- [ ] Gate check passes: `npx vitest run && npx playwright test`
+- [x] Header tests assert the four hrefs
+- [x] Gate check passes: `npx vitest run && npx playwright test`
 
 **Tests**: e2e
 **Gate**: full
