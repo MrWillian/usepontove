@@ -195,7 +195,8 @@ describe("PecaForm", () => {
     expect(bucket.files.size).toBe(0);
     expect(nome()).toHaveValue("Bolsa rosa");
     expect(descricao()).toHaveValue("Crochê.");
-    expect(salvar()).toBeEnabled();
+    // The error text renders a moment before the transition ends.
+    await waitFor(() => expect(salvar()).toBeEnabled());
     expect(salvar()).toHaveTextContent("Salvar");
   });
 
