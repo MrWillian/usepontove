@@ -17,9 +17,13 @@ export type PecaWrite = {
 };
 
 export class PecasError extends Error {
-  constructor(message: string) {
+  // PostgREST error code, e.g. PGRST116 when no row matched.
+  readonly code?: string;
+
+  constructor(message: string, code?: string) {
     super(message);
     this.name = "PecasError";
+    this.code = code;
   }
 }
 
@@ -47,8 +51,8 @@ const toRow = (w: PecaWrite) => ({
   foto_path: w.fotoPath,
 });
 
-function check(error: { message: string } | null) {
-  if (error) throw new PecasError(error.message);
+function check(error: { message: string; code?: string } | null) {
+  if (error) throw new PecasError(error.message, error.code);
 }
 
 export async function listPecas(db: SupabaseClient): Promise<Peca[]> {

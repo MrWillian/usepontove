@@ -12,7 +12,7 @@ export type FakeOp =
   | "signInWithPassword"
   | "signOut";
 
-export type FakeError = { message: string };
+export type FakeError = { message: string; code?: string };
 type Row = Record<string, unknown>;
 
 export const FAKE_STORAGE_BASE =
@@ -84,7 +84,7 @@ export function createFakeSupabase(
       if (one) {
         return result.length === 1
           ? { data: result[0], error: null }
-          : { data: null, error: { message: "expected a single row" } };
+          : { data: null, error: { message: "expected a single row", code: "PGRST116" } };
       }
       return { data: result, error: null };
     };

@@ -95,6 +95,15 @@ describe("repo", () => {
     await expect(getPeca(db, "nope")).rejects.toThrow(PecasError);
   });
 
+  it("getPeca carries the PostgREST code: PGRST116 for a missing piece, the code of a failure otherwise", async () => {
+    const { db, fail } = setup();
+    await expect(getPeca(db, "nope")).rejects.toMatchObject({ code: "PGRST116" });
+    fail.select = { message: "invalid input syntax for type uuid", code: "22P02" };
+    await expect(getPeca(db, "x")).rejects.toMatchObject({ code: "22P02" });
+    fail.select = { message: "fetch failed" };
+    await expect(getPeca(db, "a")).rejects.toMatchObject({ code: undefined });
+  });
+
   it("insertPeca stores the row and returns the piece", async () => {
     const { db, state } = setup();
     const created = await insertPeca(db, write);

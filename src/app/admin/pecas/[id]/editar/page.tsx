@@ -7,6 +7,8 @@ import { createClient } from "@/lib/supabase/server";
 import { savePeca } from "../../../actions";
 import styles from "../../pecas.module.css";
 
+const MISSING_CODES = ["PGRST116", "22P02"];
+
 type Params = Promise<{ id: string }>;
 
 async function EditarPecaForm({ params }: { params: Params }) {
@@ -16,8 +18,11 @@ async function EditarPecaForm({ params }: { params: Params }) {
   try {
     peca = await getPeca(await createClient(), id);
   } catch (error) {
-    // getPeca throws PecasError when no row has this id.
-    if (error instanceof PecasError) notFound();
+    // 404 only when the piece is missing (no row, or an id that is not a
+    // uuid); an outage or network error must not look like a missing piece.
+    if (error instanceof PecasError && MISSING_CODES.includes(error.code ?? "")) {
+      notFound();
+    }
     throw error;
   }
   return <BrowserPecaForm mode="edit" peca={peca} save={savePeca} />;
