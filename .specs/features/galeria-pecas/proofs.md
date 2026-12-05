@@ -1,6 +1,6 @@
 # galeria-pecas proofs
 
-**HEAD**: acdf8e5
+**HEAD**: 1336e66
 **Tree**: clean
 **Shell**: /bin/sh
 **Result**: 64 pass, 0 fail
@@ -77,21 +77,21 @@
 `Run e2e` - exit 0
 
 ```
-  ✓  25 [mobile] › e2e/landing.spec.ts:161:3 › without JavaScript › renders fully without JavaScript (320ms)
-  -  29 [mobile] › e2e/pecas.spec.ts:34:1 › Sobre opens the home page section
-  ✓  26 [mobile] › e2e/pecas.spec.ts:6:1 › shows one card per piece newest first (443ms)
-  ✓  28 [mobile] › e2e/pecas.spec.ts:22:1 › Quero essa peça opens WhatsApp with the piece name in a new tab (363ms)
+  ✓  25 [mobile] › e2e/landing.spec.ts:161:3 › without JavaScript › renders fully without JavaScript (281ms)
+  -  28 [mobile] › e2e/pecas.spec.ts:34:1 › Sobre opens the home page section
+  ✓  26 [mobile] › e2e/pecas.spec.ts:6:1 › shows one card per piece newest first (428ms)
+  ✓  27 [mobile] › e2e/pecas.spec.ts:22:1 › Quero essa peça opens WhatsApp with the piece name in a new tab (357ms)
   ✓  20 [mobile] › e2e/landing.spec.ts:94:1 › logo scrolls to the top (1.8s)
-  ✓  30 [mobile] › e2e/pecas.spec.ts:43:1 › logo opens the home page (514ms)
-  ✓  31 [mobile] › e2e/pecas.spec.ts:49:1 › no horizontal scroll (504ms)
-  ✓  32 [mobile] › e2e/smoke.spec.ts:3:1 › opens / with HTTP 200 (425ms)
-  ✓  33 [mobile] › e2e/tokens.spec.ts:12:1 › root defines the six palette colours (451ms)
-  ✓  27 [mobile] › e2e/landing.spec.ts:115:1 › hero photo shows the featured piece (793ms)
-  ✓  34 [mobile] › e2e/tokens.spec.ts:26:1 › font fallbacks when web fonts fail (391ms)
-  ✓  19 [mobile] › e2e/landing.spec.ts:79:1 › nav links scroll to their sections (3.7s)
+  ✓  31 [mobile] › e2e/pecas.spec.ts:49:1 › no horizontal scroll (492ms)
+  ✓  30 [mobile] › e2e/pecas.spec.ts:43:1 › logo opens the home page (640ms)
+  ✓  32 [mobile] › e2e/smoke.spec.ts:3:1 › opens / with HTTP 200 (446ms)
+  ✓  33 [mobile] › e2e/tokens.spec.ts:12:1 › root defines the six palette colours (456ms)
+  ✓  34 [mobile] › e2e/tokens.spec.ts:26:1 › font fallbacks when web fonts fail (390ms)
+  ✓  29 [mobile] › e2e/landing.spec.ts:122:1 › about photo shows the atelier (580ms)
+  ✓  19 [mobile] › e2e/landing.spec.ts:79:1 › nav links scroll to their sections (3.5s)
 
   1 skipped
-  33 passed (19.7s)
+  33 passed (22.6s)
 ```
 
 `Run unit` - exit 0
