@@ -13,7 +13,7 @@ vi.mock("next/navigation", () => ({ redirect }));
 vi.mock("next/cache", () => ({ updateTag }));
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
 
-import { savePeca, signIn, signOut } from "./actions";
+import { removePeca, savePeca, signIn, signOut } from "./actions";
 
 const CREDENTIALS = { email: "artesa@example.com", password: "senha-certa", userId: "artesa" };
 
@@ -193,5 +193,47 @@ describe("actions", () => {
     expect(redirect).toHaveBeenCalledWith("/admin/login");
     expect(state.rows).toEqual([peca()]);
     expect(state.files.get("antiga.jpg")).toBe("foto antiga");
+  });
+
+  it("removePeca deletes the piece and its photo", async () => {
+    const { state } = signedIn();
+    await expect(removePeca("p1")).rejects.toThrow("NEXT_REDIRECT:/admin?ok=removida");
+    expect(redirect).toHaveBeenCalledWith("/admin?ok=removida");
+    expect(state.rows).toEqual([]);
+    expect(state.files.has("antiga.jpg")).toBe(false);
+  });
+
+  it("removePeca failure keeps the piece", async () => {
+    const { state, fail } = signedIn();
+    fail.delete = true;
+    const result = await removePeca("p1");
+    expect(result).toEqual({ error: "Não foi possível remover. Tente novamente." });
+    expect(state.rows).toEqual([peca()]);
+    expect(state.files.get("antiga.jpg")).toBe("foto antiga");
+    expect(redirect).not.toHaveBeenCalled();
+    expect(updateTag).not.toHaveBeenCalled();
+  });
+
+  it("removePeca without a session removes nothing", async () => {
+    const { client, state } = createFakeSupabase({ rows: [peca()], userId: null });
+    state.files.set("antiga.jpg", "foto antiga");
+    createClient.mockResolvedValue(client);
+    await expect(removePeca("p1")).rejects.toThrow("NEXT_REDIRECT:/admin/login");
+    expect(state.rows).toEqual([peca()]);
+    expect(state.files.get("antiga.jpg")).toBe("foto antiga");
+    expect(updateTag).not.toHaveBeenCalled();
+  });
+
+  it("savePeca and removePeca refresh the pecas cache tag", async () => {
+    signedIn();
+    await expect(
+      savePeca({ nome: "Bolsa azul", descricao: "Crochê azul.", fotoPath: "nova.jpg" }),
+    ).rejects.toThrow("NEXT_REDIRECT:/admin?ok=salva");
+    expect(updateTag).toHaveBeenCalledTimes(1);
+    expect(updateTag).toHaveBeenLastCalledWith("pecas");
+
+    await expect(removePeca("p1")).rejects.toThrow("NEXT_REDIRECT:/admin?ok=removida");
+    expect(updateTag).toHaveBeenCalledTimes(2);
+    expect(updateTag).toHaveBeenLastCalledWith("pecas");
   });
 });

@@ -4,6 +4,7 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireArtisan } from "@/lib/auth";
 import {
+  deletePeca,
   getPeca,
   insertPeca,
   PecasError,
@@ -84,4 +85,25 @@ export async function savePeca(input: SavePecaInput): Promise<ActionError> {
 
   updateTag("pecas");
   redirect(`/admin?ok=${ok}`);
+}
+
+const REMOVE_ERROR = "Não foi possível remover. Tente novamente.";
+
+// Deletes the row first, then its photo: a failure keeps the piece whole.
+export async function removePeca(id: string): Promise<ActionError> {
+  await requireArtisan();
+
+  const db = await createClient();
+  try {
+    const peca = await getPeca(db, id);
+    await deletePeca(db, id);
+    // The piece is gone: a failed cleanup only leaves an orphan file.
+    await removeFoto(db, peca.fotoPath).catch(() => {});
+  } catch (error) {
+    if (error instanceof PecasError) return { error: REMOVE_ERROR };
+    throw error;
+  }
+
+  updateTag("pecas");
+  redirect("/admin?ok=removida");
 }
